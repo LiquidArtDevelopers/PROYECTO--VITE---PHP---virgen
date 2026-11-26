@@ -1,0 +1,118 @@
+@use "./resources/config" as c;
+@use "./resources/global";
+@use "./resources/header02";
+@use "./resources/moduloLluvia01";
+
+.pelicula {
+    > section,
+    > nav {
+        display: grid;
+        align-items: start;
+        gap: clamp(1.4rem, 3vw, 2.5rem);
+        width: min(100%, c.$content-width + 2 * 3rem);
+        margin-inline: auto;
+        padding: clamp(2.75rem, 6vw, 5.5rem) c.$gutter;
+    }
+
+    h2 {
+        font-size: clamp(2.15rem, 5.5vw, 4.3rem);
+        line-height: .94;
+        text-wrap: balance;
+    }
+
+    > section {
+        p {
+            max-width: 65ch;
+            margin-top: .75rem;
+            color: c.$muted;
+        }
+
+        &:first-of-type {
+            > div:nth-child(2) {
+                display: grid;
+                gap: .9rem;
+                padding: clamp(1rem, 3vw, 1.75rem);
+                border: 1px solid c.$line;
+                background: c.$surface-raised;
+
+                > dl > div {
+                    padding: .6rem 0;
+                    border-top: 1px solid c.$line;
+                }
+
+                dt {
+                    margin-bottom: .2rem;
+                    color: c.$muted;
+                    font: .75rem c.$font-mono;
+                    text-transform: uppercase;
+                }
+
+                dd {
+                    font-size: .95rem;
+                }
+
+                > a {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: .5rem;
+                    min-height: 2.75rem;
+                    color: c.$accent;
+                    font-size: .9rem;
+                    text-decoration: underline;
+                    text-underline-offset: .22em;
+
+                    &:hover {
+                        color: c.$ink;
+                    }
+                }
+            }
+
+            @media (min-width: c.$tablet) {
+                grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+            }
+        }
+
+        &:last-of-type {
+            border-top: 1px solid c.$line;
+
+            > div {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+                gap: 1rem;
+
+                > article {
+                    padding: 1.35rem 1.1rem;
+                    border-top: 2px solid c.$accent;
+                    background: c.$surface-raised;
+                }
+            }
+        }
+    }
+
+    > nav {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: .85rem;
+        padding-top: 0;
+
+        > a {
+            display: grid;
+            gap: .4rem;
+            padding: 1.1rem;
+            border: 1px solid c.$line;
+
+            > span {
+                color: c.$muted;
+                font: .75rem c.$font-mono;
+            }
+
+            > strong {
+                font: 700 clamp(1.3rem, 2.8vw, 1.8rem)/1.1 c.$font-display;
+            }
+
+            &:hover {
+                color: c.$accent;
+                border-color: c.$accent;
+            }
+        }
+    }
+}

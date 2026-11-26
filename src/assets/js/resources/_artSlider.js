@@ -1,55 +1,41 @@
-export default function artSlider() {
-    const $carrousel = document.querySelectorAll(".artSlider01");
+export default function artSlider(root = document) {
+    root.querySelectorAll(".artSlider01").forEach((carrusel) => {
+        const pista = carrusel.querySelector("[data-slider-track]");
+        const diapositivas = pista?.querySelectorAll("figure");
 
-    $carrousel.forEach(($el) => {
-        const $pista = $el.querySelector(".artSlider01__pista");
-        const $dots = $el.querySelectorAll(".artSlider01__track__dot");
-        const $slides = $pista.querySelectorAll(".artSlider01__slide");
-        const $btnPrev = $el.querySelector(".artSlider01__arrow--prev");
-        const $btnNext = $el.querySelector(".artSlider01__arrow--next");
+        if (carrusel.dataset.sliderReady || !diapositivas?.length) return;
+        carrusel.dataset.sliderReady = "true";
 
-        //Este archivo no contiene lógia pra los btones por eso los eliminamos
-        $btnNext.remove();
-        $btnPrev.remove();
+        const indicadores = carrusel.querySelectorAll("[data-slider-dot]");
+        const anterior = carrusel.querySelector("[data-slider-prev]");
+        const siguiente = carrusel.querySelector("[data-slider-next]");
+        const estado = carrusel.querySelector("[data-slider-status]");
+        let posicion = 0;
 
-        // Comprobar que nuestra pista y los slider existan dentro del DOM
-        if (!$pista || $slides.length === 0) return;
+        function mostrar(indice, anunciar = true) {
+            posicion = (indice + diapositivas.length) % diapositivas.length;
+            pista.style.transform = `translateX(-${posicion * 100}%)`;
 
-        // Estos tiempos estan separados para que sea facil cambiarlos en clase.
-        const tiempoTransicion = 500;
-        const tiempoEspera = 3000;
-        let contador = 0;
+            diapositivas.forEach((diapositiva, numero) => {
+                diapositiva.inert = numero !== posicion;
+                diapositiva.setAttribute("aria-hidden", String(numero !== posicion));
+            });
 
-        $slides.forEach(($slide) => {
-            const $copia = $slide.cloneNode(true);
-            $pista.appendChild($copia);
+            indicadores.forEach((indicador, numero) => {
+                const activo = numero === posicion;
+                indicador.setAttribute("aria-current", String(activo));
+            });
+
+            if (estado && anunciar) {
+                estado.textContent = diapositivas[posicion].querySelector("figcaption").textContent;
+            }
+        }
+
+        anterior?.addEventListener("click", () => mostrar(posicion - 1));
+        siguiente?.addEventListener("click", () => mostrar(posicion + 1));
+        indicadores.forEach((indicador, indice) => {
+            indicador.addEventListener("click", () => mostrar(indice));
         });
-
-        setInterval(() => {
-            //Actualizamos el contador sumando 1
-            contador++;
-            $pista.style.transition = `transform ${tiempoTransicion}ms`;
-            $pista.style.transform = `translateX(-${100 * contador}%)`;
-            //Actual elemento dot "activo"
-            $dots[contador - 1]?.classList.remove("active");
-            // Siguiente elemento dot
-            if ($dots[contador]) {
-                // Comprobamos que nuestro dot no contenga la clase "active"
-                if (!$dots[contador].classList.contains("active")) {
-                    $dots[contador].classList.add("active");
-                }
-            } else {
-                $dots[0].classList.add("active");
-            }
-
-            if (contador === $slides.length) {
-                setTimeout(() => {
-                    // Reiniciar la posición del visor para mostrar el primer slide
-                    $pista.style.transition = "none";
-                    $pista.style.transform = `translateX(0)`;
-                    contador = 0;
-                }, tiempoTransicion);
-            }
-        }, tiempoEspera);
+        mostrar(0, false);
     });
 }

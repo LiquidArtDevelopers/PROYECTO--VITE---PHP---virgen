@@ -1,70 +1,36 @@
 @use "config" as c;
 
 .art12 {
-    width: 100%;
-    padding: c.$padMin;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    row-gap: 2rem;
-    @media only screen and (min-width: c.$tablet) {
-        row-gap: 3rem;
-    }
-
-    > p {
-        width: 100%;
-        @media only screen and (min-width: c.$tablet) {
-            width: 80%;
-        }
-        @media only screen and (min-width: c.$desktop) {
-            width: 60%;
-        }
-    }
+    display: grid;
+    gap: 1rem;
+    width: min(calc(100% - 2 * c.$gutter), c.$content-width);
 
     > div {
-        // background-color: aqua;
-        width: 100%;
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-items: stretch;
-        gap: 2rem;
+        display: grid;
+        gap: .65rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
 
         .ficha {
-            width: 300px;
-            background-color: c.$color00bis;
-            padding: c.$padMin;
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            row-gap: 1.5rem;
+            display: grid;
+            grid-template-columns: 3rem minmax(0, 1fr);
+            gap: .75rem;
+            padding: 1rem;
+            border: 1px solid c.$line;
+            background: c.$surface-raised;
 
             > img {
-                width: 60%;
-                aspect-ratio: 1 / 1;
-                object-fit: cover;
-                object-position: center;
+                align-self: start;
+                width: 100%;
+                height: auto;
+                aspect-ratio: 1;
                 border-radius: 50%;
+                object-fit: cover;
             }
 
             > div {
-                width: 100%;
-
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                row-gap: 1rem;
-
-                > :nth-child(3) {
-                    width: 100%;
-                    text-align: left;
-                }
-                :nth-last-child(1) {
-                    color: c.$color01bis;
-                }
+                display: grid;
+                align-content: start;
+                gap: .35rem;
             }
         }
     }

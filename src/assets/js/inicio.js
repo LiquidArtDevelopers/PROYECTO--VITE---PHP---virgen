@@ -1,6 +1,5 @@
-// Importamos el archivo principal de estilos.
 import "../scss/inicio.scss";
-
 import "./resources/_global.js";
+import { moduloLluvia01 } from "./resources/_moduloLluvia01.js";
 
-import "./resources/_artForm02.js";
+moduloLluvia01();

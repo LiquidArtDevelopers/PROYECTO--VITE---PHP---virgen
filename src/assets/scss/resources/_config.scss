@@ -1,41 +1,48 @@
-// Este archivo servirá como archivo de configuración de aquellos estilos clave que afectan a toda la web
+// Fuentes, variables y estilos base compartidos por las vistas y el catálogo.
 
-// reseteo de estilso para el navegador
-// configuración de fuentes
-// encabezados h1, h2, etc
-// body, header, main, footer (sus estilos globales de forma)
-// section (estilos genéricos para todas las secciones)
-
-// aquí reseteo el css
-* {
-    margin: 0;
-    padding: 0;
-    outline: 0;
-    box-sizing: border-box;
-    //   border: 1px solid black;
-}
-
-// Configuración de fuentes
 @font-face {
     font-family: "Montserrat";
-    src: url("../../fonts/Montserrat-Regular.ttf");
+    src: url("../fonts/Montserrat-Regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
 }
 
-// Variables del proyecto
-$fuenteTitulos: "Montserrat";
-$fuenteTextos: "Montserrat";
+@font-face {
+    font-family: "League Spartan";
+    src: url("../fonts/LeagueSpartan-VariableFont_wght.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
 
-$color00: white;
+$font-display: "League Spartan", system-ui, sans-serif;
+$font-body: "Montserrat", system-ui, sans-serif;
+$font-mono: ui-monospace, "Cascadia Code", "Courier New", monospace;
+
+$surface: #0a100b;
+$surface-raised: #111a11;
+$ink: #eff0e3;
+$muted: #a5b0a0;
+$accent: #d7ff46;
+$line: #344132;
+$content-width: 73.75rem;
+$gutter: clamp(1rem, 4vw, 3rem);
+
+$fuenteTitulos: $font-display;
+$fuenteTextos: $font-body;
+
+$color00: $ink;
 $color00svg: invert(100%) sepia(100%) saturate(0%) hue-rotate(159deg) brightness(104%) contrast(104%);
-$color00bis: #ebebeb;
-$color01: #1e1e1e;
-$color01bis: rgb(176, 176, 176);
-$color01bis2: rgba(0, 0, 0, 0.5);
-$color02: #234b66;
-$color02bis: #234b66;
-$color02svg: invert(24%) sepia(13%) saturate(2279%) hue-rotate(161deg) brightness(96%) contrast(88%);
-$color03: #d47523;
-$color03svg: invert(39%) sepia(100%) saturate(384%) hue-rotate(346deg) brightness(102%) contrast(91%);
+$color00bis: #e4e9df;
+$color01: $surface;
+$color01bis: $muted;
+$color01bis2: rgba($surface, 0.5);
+$color02: #305440;
+$color02bis: $color02;
+$color02svg: invert(27%) sepia(22%) saturate(786%) hue-rotate(89deg) brightness(91%) contrast(94%);
+$color03: #6b800a;
+$color03svg: invert(42%) sepia(95%) saturate(676%) hue-rotate(35deg) brightness(90%) contrast(92%);
 
 $tablet: 800px;
 $desktop: 1200px;
@@ -43,119 +50,36 @@ $desktop: 1200px;
 $padMin: 1.5rem;
 $padMax: 3rem;
 
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
 html {
-    scroll-behavior: smooth;
+    color-scheme: dark;
+    scroll-padding-block-start: 5rem;
 
-    &::-webkit-scrollbar {
-        display: none;
-    }
-    @media only screen and (min-width: $desktop) {
-        &::-webkit-scrollbar {
-            display: initial;
-        }
+    @media (prefers-reduced-motion: no-preference) {
+        scroll-behavior: smooth;
     }
 }
 
-.error {
-    color: rgb(220, 2, 2);
-    font-style: italic;
-}
-
-// Aquí estilos de los encabezados h1, h2, h3, etc y de los textos
-h1,
-h2,
-h3 {
-    font-family: $fuenteTitulos;
-}
-
-h1 {
-    font-size: clamp(2rem, 6vw, 8rem);
-    text-align: center;
-    color: $color02;
-    letter-spacing: 10px;
-    width: 90%;
-}
-h2 {
-    color: $color01bis;
-    font-size: 3rem;
-    letter-spacing: 4px;
-}
-h3 {
-    color: $color02;
-    font-size: clamp(1rem, 2vw, 1.4rem);
-    letter-spacing: 2px;
-}
-h4 {
-    font-family: $fuenteTextos;
-    color: $color01;
-    font-size: 1rem;
-    letter-spacing: 2px;
-    font-weight: 600;
-}
-p,
-span,
-label {
-    font-family: $fuenteTextos;
-    color: $color01;
-}
-a {
-    font-family: $fuenteTextos;
-    text-decoration: none;
-}
-
-.h2Especial {
-    // los estilos de la caja donde dentro estarán tanto el span (ralla) como el h2
-    width: 100%;
-    padding: 0 $padMin;
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
-    align-items: center;
-    column-gap: 1rem;
-    @media only screen and (min-width: $desktop) {
-        & {
-            width: 80%;
-            padding: initial;
-        }
-    }
-    > span {
-        width: 60px;
-        height: 2px;
-        background-color: $color02;
-    }
-    h2 {
-        color: $color02;
-        font-family: $fuenteTextos;
-        font-size: 1.3rem;
-        text-align: left;
-    }
-}
-
-.boton {
-    padding: 0.7rem 4rem;
-    color: $color00;
-    background-color: $color02;
-    border-radius: 5px;
-    letter-spacing: 3px;
-    font-weight: 600;
-    border: 1px solid $color00;
-    transition: 0.3s;
-    &:hover {
-        background-color: $color00;
-        color: $color02;
-        border-color: $color02;
-    }
-    &:active {
-        transform: scale(0.95);
-    }
-}
-
-// Estilos básicos de etiquetas principales
 body {
+    min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
+    color: $ink;
+    background: $surface;
+    font-family: $font-body;
+    line-height: 1.6;
 }
 
 header,
@@ -167,22 +91,127 @@ section {
     max-width: 2560px;
 }
 
+@mixin fuente {
+    color: inherit;
+    font-family: $fuenteTitulos;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    @include fuente;
+    font-weight: 700;
+    overflow-wrap: break-word;
+}
+
+h1 {
+    font-size: clamp(2.45rem, 7vw, 6rem);
+}
+
+h2 {
+    font-size: clamp(1.85rem, 4vw, 3.25rem);
+}
+
+h3 {
+    font-size: clamp(1.35rem, 2.5vw, 2rem);
+}
+
+h4 {
+    font-size: 1.125rem;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 0.2rem;
+}
+
+.error {
+    color: #ff9c90;
+    font-style: italic;
+}
+
+.h2Especial {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-inline: $padMin;
+
+    > span {
+        width: 3.75rem;
+        height: 1px;
+        flex-shrink: 0;
+        background-color: $accent;
+    }
+
+    h2 {
+        color: $ink;
+        font-size: clamp(1.55rem, 3vw, 2.25rem);
+    }
+
+    @media (min-width: $desktop) {
+        width: 80%;
+        padding-inline: 0;
+    }
+}
+
+.boton {
+    width: fit-content;
+    min-height: 3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1.45rem;
+    border: 1px solid $accent;
+    color: $surface;
+    background-color: $accent;
+    font-family: $font-display;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    transition: color 180ms ease, background-color 180ms ease;
+
+    &:hover {
+        color: $accent;
+        background-color: $surface;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+// Disposición base utilizada por las secciones del catálogo.
 section {
-    padding: 2rem 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     row-gap: 2rem;
-    @media only screen and (min-width: $tablet) {
-        & {
-            padding: 4rem 0;
-            row-gap: 3rem;
-        }
+    padding-block: 2rem;
+
+    @media (min-width: $tablet) {
+        row-gap: 3rem;
+        padding-block: 4rem;
     }
-    @media only screen and (min-width: $desktop) {
-        & {
-            padding: 6rem 0;
-            row-gap: 4rem;
-        }
+
+    @media (min-width: $desktop) {
+        row-gap: 4rem;
+        padding-block: 6rem;
     }
 }

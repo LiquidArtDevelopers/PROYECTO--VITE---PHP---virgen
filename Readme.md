@@ -2,7 +2,7 @@
 
 Base para aprender a construir una web con vistas PHP, recursos reutilizables y assets compilados por Vite. Mantiene un flujo MVC sencillo: un punto de entrada, configuración de rutas, vistas y controladores de formulario. No incorpora la complejidad de LiquidStack ni una SPA.
 
-La plantilla contiene lorem ipsum e imágenes locales de Matrix. No representa a un cliente real. Las reglas de SEO de publicación se aplican cuando se prepara contenido real.
+Archivo Matrix es el sitio del ejercicio. La portada, el catálogo, las fichas y el formulario de contacto están disponibles en castellano y euskera. El contenido editorial de la saga se guarda en `App/content/matrix.php`.
 
 ## Contenido de esta guía
 
@@ -59,18 +59,20 @@ Mantener esa terminal abierta. El comando arranca dos procesos:
 
 **Abrir la web desde PHP:** [inicio es](http://localhost:3000/es), [inicio eu](http://localhost:3000/eu) y [showroom](http://localhost:3000/showroom). El puerto 5173 es el servidor de assets; no es la entrada a las páginas PHP. Detener con `Ctrl+C`.
 
-### Rutas de la base
+### Rutas de Archivo Matrix
 
 | Vista | Castellano | Euskera |
 | --- | --- | --- |
 | `inicio.php` | `/es` | `/eu` |
-| `quienessomos.php` | `/es/quienessomos` | `/eu/quienessomos` |
-| `contacto.php` | `/es/contacto` | `/eu/contacto` |
-| `servicios.php` | `/es/servicios` | `/eu/servicios` |
-| `servicio1.php` | `/es/servicio1` | `/eu/servicio1` |
-| `servicio2.php` | `/es/servicio2` | `/eu/servicio2` |
+| `peliculas.php` | `/es/peliculas` | `/eu/filmak` |
+| `pelicula.php` | `/es/peliculas/matrix` | `/eu/filmak/matrix` |
+| `pelicula.php` | `/es/peliculas/matrix-reloaded` | `/eu/filmak/matrix-reloaded` |
+| `pelicula.php` | `/es/peliculas/matrix-revolutions` | `/eu/filmak/matrix-revolutions` |
+| `pelicula.php` | `/es/peliculas/matrix-resurrections` | `/eu/filmak/matrix-resurrections` |
+| `pelicula.php` | `/es/peliculas/animatrix` | `/eu/filmak/animatrix` |
+| `contacto.php` | `/es/contacto` | `/eu/kontaktua` |
 
-La raíz `/` redirige al idioma por defecto. Además están `/showroom`, la vista técnica `404.php` en cada idioma y el endpoint POST `/app/artForm02`.
+La raíz `/` redirige al idioma por defecto. Las antiguas rutas de servicios, presentación y preguntas frecuentes redirigen a las páginas actuales. El catálogo técnico está en `/showroom`, las vistas de error en `/es/404` y `/eu/404`, y el formulario envía por POST a `/app/artForm02`.
 
 ## Build y preview
 
@@ -141,7 +143,7 @@ Los formularios siguen otro camino: el front controller admite las rutas declara
 | --- | --- |
 | `app_path('views/...')` | Ruta de un archivo privado bajo `App/` |
 | `root_path('...')` | Ruta de archivo desde la raíz del proyecto |
-| `url('/es/servicios')` | URL de enlace HTML; ya escapada |
+| `url('/es/peliculas')` | URL de enlace HTML ya escapada |
 | `asset('assets/img/views/matrix-1.webp')` | URL de asset público; ya escapada |
 | `e($dato)` | Escape de datos variables para HTML |
 | `app_url('/app/artForm02')` | URL sin escapar; en HTML usar `e(app_url(...))` |
@@ -339,7 +341,7 @@ Referencia: [Nginx, directiva try_files](https://nginx.org/en/docs/http/ngx_http
 
 ### Preparar contenido real para publicar
 
-La base conserva `robots.txt` con `Disallow: /` y un sitemap con `example.com`. Antes de una publicación indexable, reemplazar contenido e imágenes de ejemplo, ajustar sitemap/canonical/hreflang, revisar robots/noindex, retirar la ruta y enlace del showroom si no debe estar disponible y completar la información legal adecuada al proyecto. Las fotos de Matrix conservan sus derechos; su procedencia se documenta en `public/assets/img/views/FUENTES.txt`.
+El entorno de formación incluye `robots.txt` con `Disallow: /` y un sitemap con `example.com`. Para una publicación indexable, usar el dominio público en el sitemap, comprobar canonical y hreflang en el servidor, configurar robots y decidir si el catálogo técnico será público. La procedencia de los fotogramas se documenta en `public/assets/img/views/FUENTES.txt`.
 
 ## Problemas habituales y límites
 

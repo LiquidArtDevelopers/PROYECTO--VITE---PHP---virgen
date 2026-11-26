@@ -1,1029 +1,473 @@
+<?php
+$frames = [
+    1 => "La mujer de rojo destaca entre los transeúntes durante la simulación de entrenamiento",
+    2 => "Neo adopta una postura de combate frente a los paneles blancos del dojo",
+    3 => "Neo cruza un vestíbulo de mármol verde con su abrigo negro",
+    4 => "Neo salta con un brazo extendido contra un cielo gris verdoso",
+    5 => "Un helicóptero visto desde el suelo, entre dos edificios de oficinas",
+    6 => "Un patio interior visto desde arriba, entre muros cubiertos de verdín",
+];
+$framePath = "assets/img/views/matrix-";
+$filmPath = "/es/peliculas";
+$films = [
+    ["matrix", "Matrix", "1999", "El despertar de Neo y el descubrimiento de la simulación."],
+    ["matrix-reloaded", "Matrix Reloaded", "2003", "Zion corre peligro y Neo busca el origen del sistema."],
+    ["matrix-revolutions", "Matrix Revolutions", "2003", "El destino de Zion se decide mientras Smith amenaza a ambos mundos."],
+];
+$people = [
+    ["Neo", "Un programador que empieza a desconfiar del mundo que percibe.", 3],
+    ["Morpheus", "El capitán del Nabucodonosor confía en que Neo puede cambiar el rumbo de la guerra.", 2],
+    ["Trinity", "Una experta en infiltrarse en Matrix que acompaña a Neo al comienzo del viaje.", 5],
+    ["Agente Smith", "Un programa diseñado para controlar a quienes ponen en peligro la simulación.", 1],
+];
+$places = [
+    ["Zion", "La ciudad humana que resiste fuera de la simulación.", "home-solid.svg"],
+    ["Nabucodonosor", "La nave desde la que la tripulación se conecta a Matrix.", "truck.svg"],
+    ["El dojo", "Un programa de entrenamiento donde Neo pone a prueba lo que sabe.", "spark.svg"],
+    ["La sala de carga", "Un espacio virtual donde se preparan las misiones.", "grid.svg"],
+    ["El Oráculo", "Una guía que plantea a Neo preguntas sobre sus decisiones.", "star-outline.svg"],
+    ["El Arquitecto", "El programa que explica a Neo cómo se organiza Matrix.", "tools.svg"],
+];
+$questions = [
+    ["¿Qué representa la elección de la píldora roja?", "Neo acepta abandonar la seguridad de lo conocido y averiguar de dónde viene su sospecha."],
+    ["¿En qué se distingue Zion de Matrix?", "Zion es una ciudad física. Matrix es un entorno simulado al que se puede acceder desde el exterior."],
+    ["¿Cuándo tiene sentido ver Animatrix?", "Después de Matrix puedes ver los cortos para conocer otros puntos de vista sobre la simulación."],
+];
+?>
 <!doctype html>
-<html lang="<?= e($lang ?? env("LANG_DEFAULT", "es")) ?>">
+<html lang="es">
     <head>
-        <meta charset="UTF-8" />
-        <link rel="icon" type="image/svg+xml" href="<?= asset("favicon.svg") ?>" />
-        <link rel="canonical" href="<?= url("/showroom") ?>" />
-        <title>Showroom de resources</title>
-        <meta name="description" content="Showroom interno con todos los resources y componentes del stack." />
-        <meta name="robots" content="noindex, nofollow" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="UTF-8">
+        <link rel="icon" type="image/svg+xml" href="<?= asset("favicon.svg") ?>">
+        <link rel="canonical" href="<?= url("/showroom") ?>">
+        <title>Catálogo de recursos | Archivo Matrix</title>
+        <meta name="description" content="Catálogo de cabeceras, artículos, galerías y controles del Archivo Matrix.">
+        <meta name="robots" content="noindex, nofollow">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <?= vite_tags($route["resources"] ?? null) ?>
         <?php require app_path("includes/cookielad.php"); ?>
     </head>
     <body>
         <?php require app_path("includes/es/nav.php"); ?>
-
-        <header class="header01">
-            <img class="header01__media" src="<?= asset("assets/img/test/dummy01.avif") ?>" alt="Matrix" />
-            <div class="header01__content">
-                <p class="header01__eyebrow">Header 01</p>
-                <h1>Showroom de resources</h1>
-                <p class="header01__text">
-                    Matrix ipsum dolor sit amet, consectetur adipisicing elit. Neo eligendi veritatis codicem et
-                    simulacrum.
-                </p>
-                <a href="#showroom-recursos" class="boton">Ver recursos</a>
-            </div>
-        </header>
-
-        <header class="header02">
-            <img class="header02__media" src="<?= asset("assets/img/test/dummy02.avif") ?>" alt="Matrix" />
-            <div class="header02__content">
-                <p class="header02__eyebrow">Header 02</p>
-                <h1 class="header02__title">Header 02</h1>
-                <p class="header02__text">
-                    Matrix ipsum dolor sit amet, consectetur adipisicing elit. Morpheus quaerat optionem et realitatem.
-                </p>
-                <a href="#showroom-recursos" class="boton">Continuar</a>
-            </div>
-        </header>
-
-        <main>
-            <section aria-labelledby="headers-title">
-                <h2 id="headers-title">Recursos Header</h2>
-            </section>
-
-            <section id="showroom-recursos">
-                <h2 class="moduloNikoH2">Módulo Niko H2</h2>
-            </section>
-
-            <section class="sect01">
-                <div class="h2Especial">
-                    <span></span>
-                    <h2>Sección 01</h2>
-                </div>
-
-                <article>
+        <div id="smooth-wrapper">
+            <div id="smooth-content">
+                <header class="header01">
+                    <img src="<?= asset($framePath . "3.webp") ?>" alt="" width="480" height="207" fetchpriority="high" decoding="async">
+                    <canvas class="moduloLluvia01" aria-hidden="true"></canvas>
+                    <button type="button" data-lluvia-pausa aria-label="Pausar la lluvia de símbolos" aria-pressed="false" hidden></button>
                     <div>
-                        <h3>Sección 01 · Matrix ipsum</h3>
-                        <p>
-                            Matrix ipsum dolor sit amet, consectetur adipisicing elit. Neo eligendi veritatis codicem et
-                            simulacrum. Morpheus quaerat optionem, pillula rubra aperiam systema et realitatem.
-                        </p>
-                        <span></span>
-                        <div class="cards">
-                            <div class="card">
-                                <img src="<?= asset("assets/img/test/dummy04.avif") ?>" alt="Matrix" />
-                                <h4>Matrix ipsum 01</h4>
-                                <p>
-                                    Matrix ipsum dolor sit amet, consectetur adipisicing elit. Neo eligendi veritatis
-                                    codicem et simulacrum.
-                                </p>
-                                <a href="" class="moduloBoton01">
-                                    <span>Módulo Botón 01</span>
-                                    <img src="<?= asset("assets/img/icons/arrow-forward-outline.svg") ?>" alt="" title="" />
+                        <p>Archivo Matrix</p>
+                        <h1>Catálogo de recursos</h1>
+                        <p>Cabeceras, artículos y controles del sitio, con ejemplos del universo de Matrix.</p>
+                        <a class="boton" href="#showroom-recursos" title="Explorar el catálogo de recursos">Explorar recursos</a>
+                    </div>
+                </header>
+
+                <main id="contenido" tabindex="-1">
+                    <section id="showroom-recursos" aria-labelledby="showroom-index">
+                        <h2 id="showroom-index" class="moduloNikoH2">Índice de recursos</h2>
+                        <ul>
+                            <li><a href="#cabeceras" title="Ver ejemplo de cabecera interior">Cabeceras</a></li>
+                            <li><a href="#secciones" title="Ver ejemplos de secciones y botones">Secciones</a></li>
+                            <li><a href="#articulos" title="Ver ejemplos de artículos editoriales">Artículos</a></li>
+                            <li><a href="#galerias" title="Ver ejemplos de cuadrícula y carrusel">Galerías</a></li>
+                            <li><a href="#controles" title="Ver ejemplos de formulario y acordeón">Controles</a></li>
+                        </ul>
+                    </section>
+
+                    <section id="cabeceras" aria-labelledby="cabeceras-titulo">
+                        <h2 id="cabeceras-titulo">Cabeceras</h2>
+                        <article class="header02">
+                            <img src="<?= asset($framePath . "4.webp") ?>" alt="" width="480" height="207" loading="lazy" decoding="async">
+                            <canvas class="moduloLluvia01" aria-hidden="true"></canvas>
+                            <button type="button" data-lluvia-pausa aria-label="Pausar la lluvia de símbolos" aria-pressed="false" hidden></button>
+                            <div>
+                                <p>header02 · moduloLluvia01</p>
+                                <h3>Contradecir la gravedad</h3>
+                                <p>El programa de salto convierte una azotea en una prueba de los límites que Neo da por hechos.</p>
+                                <a class="boton" href="<?= url($filmPath . "/matrix") ?>" title="Leer la ficha de Matrix">Leer la ficha de Matrix</a>
+                            </div>
+                        </article>
+                    </section>
+
+                    <section id="secciones" class="sect01" aria-labelledby="sect01-titulo">
+                        <h2 id="sect01-titulo">El entrenamiento · sect01</h2>
+                        <article>
+                            <div>
+                                <h3>Aprender las reglas para romperlas</h3>
+                                <p>Morpheus somete a Neo a situaciones que parecen físicas mientras su cuerpo permanece conectado a bordo de la nave.</p>
+                                <div class="cards">
+                                    <div>
+                                        <h4>El dojo</h4>
+                                        <p>Un combate hace visible la diferencia entre conocer una técnica y poner en duda las reglas del entorno.</p>
+                                        <a class="moduloBoton01" href="#art03" title="Leer el artículo sobre el dojo">
+                                            <span>Leer sobre el dojo</span>
+                                            <img src="<?= asset("assets/img/icons/arrow-forward-outline.svg") ?>" alt="" width="20" height="20">
+                                        </a>
+                                    </div>
+                                    <div>
+                                        <h4>El salto</h4>
+                                        <p>El vacío entre dos edificios enfrenta lo que Neo cree posible con lo que permite el programa.</p>
+                                        <a class="moduloBoton01" href="#cabeceras" title="Ver el ejemplo sobre el salto">
+                                            <span>Ver el salto</span>
+                                            <img src="<?= asset("assets/img/icons/arrow-forward-outline.svg") ?>" alt="" width="20" height="20">
+                                        </a>
+                                    </div>
+                                </div>
+                                <a class="moduloBoton02" href="<?= url($filmPath) ?>" title="Consultar el catálogo de películas">
+                                    <span>Consultar las películas</span>
+                                    <img src="<?= asset("assets/img/icons/arrow-forward-outline.svg") ?>" alt="" width="24" height="24">
                                 </a>
                             </div>
-                            <div class="card">
-                                <img src="<?= asset("assets/img/test/dummy03.avif") ?>" alt="Matrix" />
-                                <h4>Matrix ipsum 02</h4>
-                                <p>
-                                    Matrix ipsum dolor sit amet, consectetur adipisicing elit. Morpheus quaerat optionem
-                                    et realitatem.
-                                </p>
-                                <a href="" class="moduloBoton01">
-                                    <span>Módulo Botón 01</span>
-                                    <img src="<?= asset("assets/img/icons/arrow-forward-outline.svg") ?>" alt="" title="" />
+                            <div>
+                                <img src="<?= asset($framePath . "2.webp") ?>" alt="<?= e($frames[2]) ?>" title="<?= e($frames[2]) ?>" width="480" height="207" loading="lazy" decoding="async">
+                            </div>
+                        </article>
+                    </section>
+
+                    <section class="sect02" aria-labelledby="sect02-titulo">
+                        <h2 id="sect02-titulo">Rutas del archivo · sect02</h2>
+                        <div class="sect02-content">
+                            <ul>
+                                <li><a href="<?= url("/es") ?>" title="Ir al inicio del Archivo Matrix">Inicio del archivo</a></li>
+                                <li><a href="<?= url($filmPath) ?>" title="Consultar todas las películas de Matrix">Películas de Matrix</a></li>
+                                <li><a href="<?= url("/es/contacto") ?>" title="Ir al formulario de contacto del archivo">Contacto del archivo</a></li>
+                            </ul>
+                            <figure>
+                                <img src="<?= asset($framePath . "5.webp") ?>" alt="<?= e($frames[5]) ?>" title="<?= e($frames[5]) ?>" width="480" height="207" loading="lazy" decoding="async">
+                                <figcaption>La perspectiva vuelve irreconocible una calle de la ciudad simulada.</figcaption>
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section id="articulos" aria-labelledby="articulos-titulo">
+                        <h2 id="articulos-titulo">Artículos editoriales</h2>
+                        <article class="art01">
+                            <img src="<?= asset($framePath . "3.webp") ?>" alt="<?= e($frames[3]) ?>" title="<?= e($frames[3]) ?>" width="480" height="207" loading="lazy" decoding="async">
+                            <div>
+                                <h3>El vestíbulo · art01</h3>
+                                <p>El mármol verde, la simetría del pasillo y el abrigo de Neo convierten una entrada de oficinas en uno de los espacios reconocibles de la película.</p>
+                                <a class="moduloBoton02" href="<?= url($filmPath . "/matrix") ?>" title="Leer la ficha de Matrix">
+                                    <span>Leer la ficha de Matrix</span>
+                                    <img src="<?= asset("assets/img/icons/arrow-forward-outline.svg") ?>" alt="" width="24" height="24">
                                 </a>
                             </div>
-                        </div>
-                        <a href="" class="moduloBoton02">
-                            <span>Módulo Botón 02</span>
-                            <img src="<?= asset("assets/img/icons/arrow-forward-outline.svg") ?>" alt="" title="" />
-                        </a>
-                    </div>
+                        </article>
 
-                    <div>
-                        <img src="<?= asset("assets/img/test/dummy03.avif") ?>" alt="Matrix" />
-                    </div>
-                </article>
-            </section>
+                        <article class="art02">
+                            <div class="textos">
+                                <h3>Una ciudad imposible · art02</h3>
+                                <p>Matrix altera lugares cotidianos con encuadres que cambian la relación entre el personaje, el suelo y la ciudad.</p>
+                            </div>
+                            <div class="imagenes">
+                                <?php foreach ([4, 5, 6] as $frame): ?>
+                                    <img src="<?= asset($framePath . $frame . ".webp") ?>" alt="<?= e($frames[$frame]) ?>" title="<?= e($frames[$frame]) ?>" width="480" height="207" loading="lazy" decoding="async">
+                                <?php endforeach; ?>
+                            </div>
+                        </article>
 
-            <section class="sect02">
-                <div class="h2Especial">
-                    <span></span>
-                    <h2>Sección 02</h2>
-                </div>
-                <div class="sect02-content">
-                    <ul>
-                        <li>
-                            <a href="tel:+34000000000" title="Lorem ipsum" target="_blank">
-                                <img src="<?= asset("assets/img/icons/call.svg") ?>" alt="Matrix" title="Lorem ipsum" width="20" height="20" />
-                                <span>000 000 000</span>
-                            </a>
-                        </li>
+                        <article class="art02-bis">
+                            <div class="textos">
+                                <h3>Recorrer la trilogía · art02-bis</h3>
+                                <p>Empieza con el descubrimiento de Neo y sigue el conflicto entre Zion, los programas y las máquinas.</p>
+                            </div>
+                            <div class="imagenes">
+                                <?php foreach ($films as [$slug, $title]): ?>
+                                    <a href="<?= url($filmPath . "/" . $slug) ?>" title="<?= e("Leer la ficha de " . $title) ?>">
+                                        <img src="<?= asset("assets/img/views/film-" . $slug . ".webp") ?>" alt="" width="960" height="540" loading="lazy" decoding="async">
+                                        <h4><?= e($title) ?></h4>
+                                    </a>
+                                <?php endforeach; ?>
+                            </div>
+                        </article>
 
-                        <li>
-                            <a href="#" title="Lorem ipsum" target="_blank">
-                                <img src="<?= asset("assets/img/icons/logo-whatsapp.svg") ?>" alt="Matrix" title="Lorem ipsum" width="20" height="20" />
-                                <span>600 123 123</span>
-                            </a>
-                        </li>
+                        <article class="art03" id="art03">
+                            <h3>El duelo en el dojo · art03</h3>
+                            <p>El dojo reduce el mundo a dos personas y una pregunta. Si todo lo que Neo ve existe dentro de un programa, ¿por qué debería moverse como fuera de él?</p>
+                            <img src="<?= asset($framePath . "2.webp") ?>" alt="<?= e($frames[2]) ?>" title="<?= e($frames[2]) ?>" width="480" height="207" loading="lazy" decoding="async">
+                        </article>
 
-                        <li>
-                            <a href="mailto:info@example.com" title="Lorem ipsum" target="_blank">
-                                <img src="<?= asset("assets/img/icons/mail-solid.svg") ?>" alt="Matrix" title="Lorem ipsum" width="20" height="20" />
-                                <span>correo@correo.com</span>
-                            </a>
-                        </li>
+                        <article class="art04">
+                            <h3>Figuras de la primera película · art04</h3>
+                            <div class="contenedor-fichas">
+                                <?php foreach ($people as [$name, $description, $frame]): ?>
+                                    <div class="ficha">
+                                        <img src="<?= asset($framePath . $frame . ".webp") ?>" alt="" width="480" height="207" loading="lazy" decoding="async">
+                                        <h4><?= e($name) ?></h4>
+                                        <p><?= e($description) ?></p>
+                                    </div>
+                                <?php endforeach; ?>
+                            </div>
+                        </article>
 
-                        <li>
-                            <a href="#" title="Lorem ipsum" target="_blank">
-                                <img src="<?= asset("assets/img/icons/location.svg") ?>" alt="Matrix" title="Lorem ipsum" width="20" height="20" />
-                                <span>Lorem ipsum<br />Dolor sit amet</span>
-                            </a>
-                        </li>
-                    </ul>
+                        <article class="art05">
+                            <h3>El poder de elegir · art05</h3>
+                            <p>La conversación de Neo y Morpheus antes de la píldora roja resume el conflicto de la película. Neo tiene que decidir cuánto quiere saber sobre su realidad.</p>
+                            <a class="boton" href="<?= url($filmPath . "/matrix") ?>" title="Consultar el análisis de Matrix">Consultar el análisis de Matrix</a>
+                        </article>
 
-                    <iframe
-                        src="about:blank"
-                        title="Mapa de ejemplo"
-                        width="100%"
-                        height="300"
-                        style="border: 0"
-                        loading="lazy"
-                    ></iframe>
-                </div>
-            </section>
-
-            <section>
-                <div class="h2Especial">
-                    <span></span>
-                    <h2>Artículos 01 a 13</h2>
-                </div>
-
-                <article class="art01">
-                    <img src="<?= asset("assets/img/test/dummy02.avif") ?>" alt="Matrix" />
-                    <div>
-                        <h3>Artículo 01</h3>
-                        <p>
-                            Matrix ipsum dolor sit amet, consectetur adipisicing elit. Neo eligendi veritatis codicem et
-                            simulacrum.
-                        </p>
-
-                        <a href="" class="moduloBoton02">
-                            <span>Módulo Botón 02</span>
-                            <img src="<?= asset("assets/img/icons/arrow-forward-outline.svg") ?>" alt="" title="" />
-                        </a>
-                    </div>
-                </article>
-
-                <article class="art02">
-                    <div class="textos">
-                        <h3>Artículo 02</h3>
-                        <p>
-                            Matrix ipsum dolor sit amet, consectetur adipisicing elit. Morpheus quaerat optionem,
-                            pillula rubra aperiam systema et realitatem.
-                        </p>
-
-                        <a href="" class="moduloBoton02">
-                            <span>Módulo Botón 02</span>
-                            <img src="<?= asset("assets/img/icons/arrow-forward-outline.svg") ?>" alt="" title="" />
-                        </a>
-                    </div>
-
-                    <div class="imagenes">
-                        <img src="<?= asset("assets/img/test/dummy01.avif") ?>" alt="Matrix" title="" />
-                        <img src="<?= asset("assets/img/test/dummy03.avif") ?>" alt="Matrix" title="" />
-                        <img src="<?= asset("assets/img/test/dummy04.avif") ?>" alt="Matrix" title="" />
-                    </div>
-                </article>
-
-                <article class="art02-bis">
-                    <div class="textos">
-                        <h3>Artículo 02-bis</h3>
-                        <p>
-                            Matrix ipsum dolor sit amet, consectetur adipisicing elit. Neo eligendi veritatis codicem et
-                            simulacrum. Morpheus quaerat optionem, pillula rubra aperiam systema et realitatem.
-                        </p>
-                        <a href="<?= url("/es/servicios") ?>" class="moduloBoton02">
-                            <span>Módulo Botón 02</span>
-                            <img src="<?= asset("assets/img/icons/arrow-forward-outline.svg") ?>" alt="Matrix" title="Lorem ipsum" />
-                        </a>
-                    </div>
-
-                    <div class="imagenes">
-                        <a href="<?= url("/es/servicios") ?>" title="Lorem ipsum">
-                            <img src="<?= asset("assets/img/test/dummy01.avif") ?>" alt="Matrix" title="Lorem ipsum" />
-                            <h4>Matrix ipsum 01</h4>
-                        </a>
-                        <a href="<?= url("/es/servicios") ?>" title="Lorem ipsum">
-                            <img src="<?= asset("assets/img/test/dummy02.avif") ?>" alt="Matrix" title="Lorem ipsum" />
-                            <h4>Matrix ipsum 02</h4>
-                        </a>
-                        <a href="<?= url("/es/servicios") ?>" title="Lorem ipsum">
-                            <img src="<?= asset("assets/img/test/dummy04.avif") ?>" alt="Matrix" title="Lorem ipsum" />
-                            <h4>Matrix ipsum 03</h4>
-                        </a>
-                    </div>
-                </article>
-
-                <article class="art03">
-                    <h3>Artículo 03</h3>
-
-                    <p>
-                        Matrix ipsum dolor sit amet, consectetur adipisicing elit. Neo eligendi veritatis codicem et
-                        simulacrum. Agent Smith erroribus reiciendis, Zion libertatem defendit.
-                    </p>
-
-                    <p>
-                        Matrix ipsum dolor sit amet, consectetur adipisicing elit. Morpheus quaerat optionem et
-                        realitatem.
-                    </p>
-
-                    <img src="<?= asset("assets/img/test/dummy03.avif") ?>" alt="Matrix" title="" />
-                </article>
-
-                <article class="art04">
-                    <h3>Artículo 04</h3>
-                    <span class="ralla"></span>
-                    <div class="contenedor-fichas">
-                        <div class="ficha">
-                            <h4>Matrix ipsum 01</h4>
-                            <img src="<?= asset("assets/img/test/dummy01.avif") ?>" alt="Matrix" title="" />
-                            <p>
-                                Matrix ipsum dolor sit amet, consectetur adipisicing elit. Neo eligendi veritatis
-                                codicem et simulacrum.
-                            </p>
-                            <span class="ralla"></span>
-                        </div>
-
-                        <div class="ficha">
-                            <h4>Matrix ipsum 02</h4>
-                            <img src="<?= asset("assets/img/test/dummy02.avif") ?>" alt="Matrix" title="" />
-                            <p>
-                                Matrix ipsum dolor sit amet, consectetur adipisicing elit. Morpheus quaerat optionem et
-                                realitatem.
-                            </p>
-                            <span class="ralla"></span>
-                        </div>
-
-                        <div class="ficha">
-                            <h4>Matrix ipsum 03</h4>
-                            <img src="<?= asset("assets/img/test/dummy03.avif") ?>" alt="Matrix" title="" />
-                            <p>
-                                Matrix ipsum dolor sit amet, consectetur adipisicing elit. Agent Smith erroribus
-                                reiciendis et systema.
-                            </p>
-                            <span class="ralla"></span>
-                        </div>
-
-                        <div class="ficha">
-                            <h4>Matrix ipsum 04</h4>
-                            <img src="<?= asset("assets/img/test/dummy04.avif") ?>" alt="Matrix" title="" />
-                            <p>
-                                Matrix ipsum dolor sit amet, consectetur adipisicing elit. Zion libertatem defendit
-                                contra machinas.
-                            </p>
-                            <span class="ralla"></span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="art05">
-                    <h3>Artículo 05</h3>
-                    <p>
-                        Matrix ipsum dolor sit amet, consectetur adipisicing elit. Neo eligendi veritatis codicem et
-                        simulacrum.
-                    </p>
-                    <p>
-                        Matrix ipsum dolor sit amet, consectetur adipisicing elit. Morpheus quaerat optionem, pillula
-                        rubra aperiam systema et realitatem.
-                    </p>
-                    <a href="" class="boton">CTA</a>
-                </article>
-
-                <article class="art06">
-                    <div>
-                        <h3>Artículo 06</h3>
-                        <p>
-                            Matrix ipsum dolor sit amet, consectetur adipisicing elit. Agent Smith erroribus reiciendis,
-                            Zion libertatem defendit dum machinae mundum regunt.
-                        </p>
-                        <a href="#" title="" class="boton">CTA</a>
-                    </div>
-                </article>
-
-                <article class="art07">
-                    <h3>Artículo 07</h3>
-
-                    <img src="<?= asset("assets/img/test/dummy_900.avif") ?>" width="900" alt="" title="" />
-
-                    <p>
-                        Matrix ipsum dolor sit amet, consectetur adipisicing elit. Neo eligendi veritatis codicem et
-                        simulacrum. Morpheus quaerat optionem, pillula rubra aperiam systema et realitatem.
-                    </p>
-
-                    <p>
-                        Matrix ipsum dolor sit amet, consectetur adipisicing elit. Agent Smith erroribus reiciendis et
-                        Zion libertatem defendit.
-                    </p>
-
-                    <a href="" class="boton">CTA</a>
-                </article>
-
-                <article class="art08">
-                    <h3>Artículo 08</h3>
-                    <img src="<?= asset("assets/img/test/dummy04.avif") ?>" alt="Matrix" />
-                    <p>
-                        Matrix ipsum dolor sit amet, consectetur adipisicing elit. Neo eligendi veritatis codicem et
-                        simulacrum.
-                    </p>
-                    <a href="#" class="boton">CTA</a>
-                </article>
-
-                <article class="art09">
-                    <h3>Artículo 09</h3>
-
-                    <div class="art09-content">
-                        <div class="contenedor-lista">
-                            <h4>Matrix ipsum columna 01</h4>
-                            <ul>
-                                <li>
-                                    <img src="<?= asset("assets/img/icons/checkmark-circle.svg") ?>" alt="" title="" />
-                                    <span>Matrix ipsum: pillula rubra.</span>
-                                </li>
-                                <li>
-                                    <img src="<?= asset("assets/img/icons/checkmark-circle.svg") ?>" alt="" title="" />
-                                    <span>Matrix ipsum: codex revelatus.</span>
-                                </li>
-                                <li>
-                                    <img src="<?= asset("assets/img/icons/checkmark-circle.svg") ?>" alt="" title="" />
-                                    <span>Matrix ipsum: Zion vigilat.</span>
-                                </li>
-                                <li>
-                                    <img src="<?= asset("assets/img/icons/checkmark-circle.svg") ?>" alt="" title="" />
-                                    <span>Matrix ipsum: Neo eligendi.</span>
-                                </li>
-                                <li>
-                                    <img src="<?= asset("assets/img/icons/checkmark-circle.svg") ?>" alt="" title="" />
-                                    <span>Matrix ipsum: machinae quaerunt.</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="contenedor-lista">
-                            <h4>Matrix ipsum columna 02</h4>
-                            <ul>
-                                <li>
-                                    <img src="<?= asset("assets/img/icons/checkmark-circle.svg") ?>" alt="" title="" />
-                                    <span>Matrix ipsum: simulacrum cadit.</span>
-                                </li>
-                                <li>
-                                    <img src="<?= asset("assets/img/icons/checkmark-circle.svg") ?>" alt="" title="" />
-                                    <span>Matrix ipsum: Morpheus respondet.</span>
-                                </li>
-                                <li>
-                                    <img src="<?= asset("assets/img/icons/checkmark-circle.svg") ?>" alt="" title="" />
-                                    <span>Matrix ipsum: Trinity navigat.</span>
-                                </li>
-                                <li>
-                                    <img src="<?= asset("assets/img/icons/checkmark-circle.svg") ?>" alt="" title="" />
-                                    <span>Matrix ipsum: Agent Smith advenit.</span>
-                                </li>
-                                <li>
-                                    <img src="<?= asset("assets/img/icons/checkmark-circle.svg") ?>" alt="" title="" />
-                                    <span>Matrix ipsum: realitas aperitur.</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="art10">
-                    <h3>Artículo 10</h3>
-                    <p>
-                        Matrix ipsum dolor sit amet, consectetur adipisicing elit. Neo eligendi veritatis codicem et
-                        simulacrum. Morpheus quaerat optionem, pillula rubra aperiam systema et realitatem.
-                    </p>
-                    <div class="matrix-items">
-                        <div class="ficha">
-                            <img src="<?= asset("assets/img/icons/home-solid.svg") ?>" alt="" title="" />
-                            <h4 class="sub-header">Matrix ipsum 01</h4>
-                            <p>
-                                Matrix ipsum dolor sit amet, consectetur adipisicing elit. Neo eligendi veritatis
-                                codicem.
-                            </p>
-                        </div>
-                        <div class="ficha">
-                            <img src="<?= asset("assets/img/icons/garages.svg") ?>" alt="" title="" />
-                            <h4 class="sub-header">Matrix ipsum 02</h4>
-                            <p>Matrix ipsum dolor sit amet, consectetur adipisicing elit. Morpheus quaerat optionem.</p>
-                        </div>
-                        <div class="ficha">
-                            <img src="<?= asset("assets/img/icons/furniture.svg") ?>" alt="" title="" />
-                            <h4 class="sub-header">Matrix ipsum 03</h4>
-                            <p>
-                                Matrix ipsum dolor sit amet, consectetur adipisicing elit. Pillula rubra aperiam
-                                systema.
-                            </p>
-                        </div>
-                        <div class="ficha">
-                            <img src="<?= asset("assets/img/icons/paint-tool.svg") ?>" alt="" title="" />
-                            <h4 class="sub-header">Matrix ipsum 04</h4>
-                            <p>
-                                Matrix ipsum dolor sit amet, consectetur adipisicing elit. Agent Smith erroribus
-                                reiciendis.
-                            </p>
-                        </div>
-                        <div class="ficha">
-                            <img src="<?= asset("assets/img/icons/tools-power-drill-sharp.svg") ?>" alt="" title="" />
-                            <h4 class="sub-header">Matrix ipsum 05</h4>
-                            <p>Matrix ipsum dolor sit amet, consectetur adipisicing elit. Zion libertatem defendit.</p>
-                        </div>
-                        <div class="ficha">
-                            <img src="<?= asset("assets/img/icons/stairs-arch.svg") ?>" alt="" title="" />
-                            <h4 class="sub-header">Matrix ipsum 06</h4>
-                            <p>Matrix ipsum dolor sit amet, consectetur adipisicing elit. Machinae mundum regunt.</p>
-                        </div>
-                        <div class="ficha">
-                            <img src="<?= asset("assets/img/icons/business.svg") ?>" alt="" title="" />
-                            <h4 class="sub-header">Matrix ipsum 07</h4>
-                            <p>
-                                Matrix ipsum dolor sit amet, consectetur adipisicing elit. Simulacrum veritatem celat.
-                            </p>
-                        </div>
-                        <div class="ficha">
-                            <img src="<?= asset("assets/img/icons/house-check-fill.svg") ?>" alt="" title="" />
-                            <h4 class="sub-header">Matrix ipsum 08</h4>
-                            <p>Matrix ipsum dolor sit amet, consectetur adipisicing elit. Codex realitatem mutat.</p>
-                        </div>
-                        <div class="ficha">
-                            <img src="<?= asset("assets/img/icons/thumbs-up-outline.svg") ?>" alt="" title="" />
-                            <h4 class="sub-header">Matrix ipsum 09</h4>
-                            <p>Matrix ipsum dolor sit amet, consectetur adipisicing elit. Neo systema transcendit.</p>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="art11">
-                    <h3>Artículo 11</h3>
-                    <div>
-                        <img src="<?= asset("assets/img/test/dummy01.avif") ?>" alt="Matrix" />
-                    </div>
-
-                    <div>
-                        <img src="<?= asset("assets/img/test/dummy02.avif") ?>" alt="Matrix" />
-                    </div>
-
-                    <div>
-                        <img src="<?= asset("assets/img/test/dummy03.avif") ?>" alt="Matrix" />
-                    </div>
-
-                    <div>
-                        <img src="<?= asset("assets/img/test/dummy04.avif") ?>" alt="Matrix" />
-                    </div>
-
-                    <div>
-                        <img src="<?= asset("assets/img/test/dummy01.avif") ?>" alt="Matrix" />
-                    </div>
-
-                    <div>
-                        <img src="<?= asset("assets/img/test/dummy02.avif") ?>" alt="Matrix" />
-                    </div>
-
-                    <div>
-                        <img src="<?= asset("assets/img/test/dummy03.avif") ?>" alt="Matrix" />
-                    </div>
-
-                    <div>
-                        <img src="<?= asset("assets/img/test/dummy04.avif") ?>" alt="Matrix" />
-                    </div>
-                </article>
-
-                <article class="art12">
-                    <h3>Artículo 12</h3>
-                    <p>
-                        Matrix ipsum dolor sit amet, consectetur adipisicing elit. Neo eligendi veritatis codicem et
-                        simulacrum. Morpheus quaerat optionem, pillula rubra aperiam systema et realitatem.
-                    </p>
-                    <div>
-                        <div class="ficha">
-                            <img src="<?= asset("assets/img/test/dummy01.avif") ?>" alt="Matrix" title="" />
+                        <article class="art06">
                             <div>
-                                <h4>Matrix ipsum 01</h4>
-                                <p>Matrix ipsum dolor sit amet, consectetur adipisicing elit.</p>
-                                <p>Neo veritatem eligit.</p>
+                                <h3>Las reglas del sistema · art06</h3>
+                                <p>Los agentes son parte de la simulación. Smith persigue a los humanos conectados y toma el control de quienes siguen dentro sin saberlo.</p>
+                                <a class="boton" href="<?= url($filmPath . "/matrix-revolutions") ?>" title="Leer la ficha de Matrix Revolutions">Leer sobre Matrix Revolutions</a>
                             </div>
-                        </div>
+                        </article>
 
-                        <div class="ficha">
-                            <img src="<?= asset("assets/img/test/dummy02.avif") ?>" alt="Matrix" title="" />
-                            <div>
-                                <h4>Matrix ipsum 02</h4>
-                                <p>
-                                    Matrix ipsum dolor sit amet, consectetur adipisicing elit. Morpheus quaerat
-                                    optionem.
-                                </p>
-                                <p>Pillula rubra aperit.</p>
-                            </div>
-                        </div>
+                        <article class="art07">
+                            <h3>El color como pista · art07</h3>
+                            <img src="<?= asset($framePath . "1.webp") ?>" alt="<?= e($frames[1]) ?>" title="<?= e($frames[1]) ?>" width="480" height="207" loading="lazy" decoding="async">
+                            <p>En el ejercicio que diseña Morpheus, un vestido rojo atrae la mirada de Neo. La escena usa esa distracción para mostrar cómo la simulación dirige la atención.</p>
+                        </article>
 
-                        <div class="ficha">
-                            <img src="<?= asset("assets/img/test/dummy03.avif") ?>" alt="Matrix" title="" />
-                            <div>
-                                <h4>Matrix ipsum 03</h4>
-                                <p>Matrix ipsum dolor sit amet, consectetur adipisicing elit.</p>
-                                <p>Zion libertatem defendit.</p>
-                            </div>
-                        </div>
+                        <article class="art08">
+                            <h3>Escalas de la ciudad · art08</h3>
+                            <img src="<?= asset($framePath . "5.webp") ?>" alt="<?= e($frames[5]) ?>" title="<?= e($frames[5]) ?>" width="480" height="207" loading="lazy" decoding="async">
+                            <p>Desde el suelo, el helicóptero parece pequeño entre los edificios. El encuadre mide la distancia y hace visible el peligro de la altura.</p>
+                            <a class="boton" href="#galerias" title="Ver la galería de fotogramas">Ver la galería de fotogramas</a>
+                        </article>
 
-                        <div class="ficha">
-                            <img src="<?= asset("assets/img/test/dummy04.avif") ?>" alt="Matrix" title="" />
-                            <div>
-                                <h4>Matrix ipsum 04</h4>
-                                <p>Matrix ipsum dolor sit amet, consectetur adipisicing elit.</p>
-                                <p>Systema simulacrum celat.</p>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="art13">
-                    <img alt="" title="" src="<?= asset("assets/img/test/dummy_1200.avif") ?>" />
-                    <div>
-                        <h3>Artículo 13 · Variante 01</h3>
-                        <p>
-                            Matrix ipsum dolor sit amet, consectetur adipisicing elit. Neo eligendi veritatis codicem et
-                            simulacrum. Morpheus quaerat optionem, pillula rubra aperiam systema et realitatem.
-                        </p>
-                        <p>
-                            Matrix ipsum dolor sit amet, consectetur adipisicing elit. Agent Smith erroribus reiciendis
-                            et Zion libertatem defendit.
-                        </p>
-                        <a href="#" class="boton">CTA</a>
-                    </div>
-                </article>
-
-                <article class="art13 upsidedown">
-                    <img alt="" title="" src="<?= asset("assets/img/test/dummy_1200.avif") ?>" />
-                    <div>
-                        <h3>Artículo 13 · Variante invertida</h3>
-                        <p>
-                            Matrix ipsum dolor sit amet, consectetur adipisicing elit. Morpheus quaerat optionem,
-                            pillula rubra aperiam systema et realitatem.
-                        </p>
-                        <p>
-                            Matrix ipsum dolor sit amet, consectetur adipisicing elit. Neo eligendi veritatis codicem et
-                            simulacrum.
-                        </p>
-                        <a href="#" class="boton">CTA</a>
-                    </div>
-                </article>
-
-                <article class="artForm02">
-                    <h3>artForm02</h3>
-                    <div>
-                        <div class="contenedor-form">
-                            <img src="<?= asset("assets/img/icons/mail-solid.svg") ?>" alt="" />
-
-                            <div id="modal_envio">
-                                <h3 id="h3_modal_envio">Matrix ipsum modal</h3>
-                                <p id="p_modal_envio">
-                                    Matrix ipsum dolor sit amet, consectetur adipisicing elit. Neo eligendi veritatis
-                                    codicem et simulacrum.
-                                </p>
-                                <div class="boton" id="boton_modal_envio">Escribir otra consulta</div>
-                            </div>
-
-                            <form id="idForAjax" action="<?= e(app_url("/app/artForm02")) ?>" method="post">
-                                <p class="error" id="errorForm02"></p>
-
-                                <label for="nombreAjax">Nombre *</label>
-                                <input type="text" id="nombreAjax" name="nombre" placeholder="Lorem ipsum" />
-
-                                <label for="telefonoAjax">Teléfono *</label>
-                                <input type="tel" id="telefonoAjax" name="telefono" placeholder="Lorem ipsum" />
-
-                                <label for="emailAjax">Correo Electrónico</label>
-                                <input type="email" id="emailAjax" name="email" placeholder="Lorem ipsum" />
-
-                                <label for="mensajeAjax">Escribe tu mensaje</label>
-                                <textarea name="mensaje" id="mensajeAjax" placeholder="Lorem ipsum"></textarea>
-
-                                <div class="horizontal">
-                                    <label for="terminosAjax" id="consentimiento"
-                                        >Acepto el envío de datos de prueba *</label
-                                    >
-                                    <input type="checkbox" name="terminos" id="terminosAjax" />
+                        <article class="art09">
+                            <h3>Dos formas de leer la saga · art09</h3>
+                            <div class="art09-content">
+                                <div class="contenedor-lista">
+                                    <h4>La historia</h4>
+                                    <ul>
+                                        <li>El descubrimiento de la simulación.</li>
+                                        <li>La supervivencia de Zion.</li>
+                                        <li>La relación entre Neo y Trinity.</li>
+                                    </ul>
                                 </div>
-
-                                <label for="respuesta">Resuelve</label>
-                                <div class="horizontal">
-                                    <span id="num1ajax"></span>
-                                    <span id="operadorajax"></span>
-                                    <span id="num2ajax"></span>
-                                    <input
-                                        type="text"
-                                        name="respUser"
-                                        id="respuestaajax"
-                                        placeholder="Lorem ipsum"
-                                        autocomplete="off"
-                                    />
-                                    <input type="hidden" name="respSystem" id="respSystemajax" value="" />
+                                <div class="contenedor-lista">
+                                    <h4>El lenguaje visual</h4>
+                                    <ul>
+                                        <li>Las dominantes de color como pistas.</li>
+                                        <li>La cámara lenta en las escenas de acción.</li>
+                                        <li>Los reflejos y superficies como puntos de tránsito.</li>
+                                    </ul>
                                 </div>
-
-                                <input type="hidden" name="url" value="<?= e($url) ?>" />
-                                <input type="hidden" name="lang" value="<?= e($lang) ?>" />
-
-                                <input type="submit" class="boton" value="Enviar" id="botonEnviarAjax" />
-                            </form>
-
-                            <div class="moduloLoader01" id="moduloLoader01">
-                                <svg
-                                    version="1.1"
-                                    id="L7"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    xmlns:xlink="http://www.w3.org/1999/xlink"
-                                    x="0px"
-                                    y="0px"
-                                    viewBox="0 0 100 100"
-                                    enable-background="new 0 0 100 100"
-                                    xml:space="preserve"
-                                >
-                                    <path
-                                        fill="#000000"
-                                        d="M31.6,3.5C5.9,13.6-6.6,42.7,3.5,68.4c10.1,25.7,39.2,38.3,64.9,28.1l-3.1-7.9c-21.3,8.4-45.4-2-53.8-23.3
-                            c-8.4-21.3,2-45.4,23.3-53.8L31.6,3.5z"
-                                    >
-                                        <animateTransform
-                                            attributeName="transform"
-                                            attributeType="XML"
-                                            type="rotate"
-                                            dur="2s"
-                                            from="0 50 50"
-                                            to="360 50 50"
-                                            repeatCount="indefinite"
-                                        />
-                                    </path>
-                                    <path
-                                        fill="#000000"
-                                        d="M42.3,39.6c5.7-4.3,13.9-3.1,18.1,2.7c4.3,5.7,3.1,13.9-2.7,18.1l4.1,5.5c8.8-6.5,10.6-19,4.1-27.7
-                            c-6.5-8.8-19-10.6-27.7-4.1L42.3,39.6z"
-                                    >
-                                        <animateTransform
-                                            attributeName="transform"
-                                            attributeType="XML"
-                                            type="rotate"
-                                            dur="1s"
-                                            from="0 50 50"
-                                            to="-360 50 50"
-                                            repeatCount="indefinite"
-                                        />
-                                    </path>
-                                    <path
-                                        fill="#000000"
-                                        d="M82,35.7C74.1,18,53.4,10.1,35.7,18S10.1,46.6,18,64.3l7.6-3.4c-6-13.5,0-29.3,13.5-35.3s29.3,0,35.3,13.5
-                            L82,35.7z"
-                                    >
-                                        <animateTransform
-                                            attributeName="transform"
-                                            attributeType="XML"
-                                            type="rotate"
-                                            dur="2s"
-                                            from="0 50 50"
-                                            to="360 50 50"
-                                            repeatCount="indefinite"
-                                        />
-                                    </path>
-                                </svg>
                             </div>
-                        </div>
-                        <div class="contenedor-info">
-                            <ul>
-                                <li>
-                                    <a href="tel:+34000000000" target="_blank">
-                                        <img src="<?= asset("assets/img/icons/tel.svg") ?>" alt="" title="" />
-                                        <span>000 000 000</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="mailto:info@example.com" target="_blank">
-                                        <img src="<?= asset("assets/img/icons/mail-solid.svg") ?>" alt="" title="" />
-                                        <span>info@example.com</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" target="_blank">
-                                        <img src="<?= asset("assets/img/icons/wa.svg") ?>" alt="" title="" />
-                                        <span>000 000 000</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" target="_blank">
-                                        <img src="<?= asset("assets/img/icons/map-pin-solid.svg") ?>" alt="" title="" />
-                                        <span>Lorem ipsum dolor sit amet</span>
-                                    </a>
-                                </li>
-                            </ul>
-                            <iframe
-                                src="about:blank"
-                                title="Mapa de ejemplo"
-                                width="100%"
-                                height="300"
-                                style="border: 0"
-                                loading="lazy"
-                            ></iframe>
-                        </div>
-                    </div>
-                </article>
-            </section>
+                        </article>
 
-            <section id="section2">
-                <h2>Artículos 14 y 15</h2>
-
-                <article class="art14">
-                    <div class="content">
-                        <h3>Artículo 14</h3>
-                        <p>
-                            Matrix ipsum dolor sit amet, consectetur adipisicing elit. Neo eligendi veritatis codicem et
-                            simulacrum. Morpheus quaerat optionem, pillula rubra aperiam systema et realitatem. Agent
-                            Smith recusandae Zion, dum machinae architecto mundum regunt et Trinity viam demonstrat.
-                        </p>
-                        <img src="<?= asset("assets/img/test/dummy01.avif") ?>" alt="Matrix" />
-                    </div>
-                </article>
-
-                <article class="art15">
-                    <div>
-                        <h3>Artículo 15</h3>
-                        <p>Matrix ipsum dolor sit amet. Neo eligendi veritatis codicem et simulacrum.</p>
-                        <p>
-                            Morpheus quaerat optionem, pillula rubra aperiam systema et realitatem. Agent Smith custodit
-                            Matrix, sed Trinity et Neo per codicem navigant. Zion resistit machinis dum oraculum
-                            responsum revelat.
-                        </p>
-                    </div>
-
-                    <div>
-                        <a href="" class="item">
-                            <h4>Matrix ipsum 01</h4>
-                            <p>Neo eligendi veritatis codicem, dum pillula rubra realitatem aperit.</p>
-                            <img src="<?= asset("assets/img/test/dummy01.avif") ?>" alt="Matrix" width="700" height="700" />
-                        </a>
-
-                        <a href="" class="item">
-                            <h4>Matrix ipsum 02</h4>
-                            <p>Morpheus quaerat optionem et Trinity per simulacrum navigat.</p>
-                            <img src="<?= asset("assets/img/test/dummy03.avif") ?>" alt="Matrix" />
-                        </a>
-
-                        <a href="" class="item">
-                            <h4>Matrix ipsum 03</h4>
-                            <p>Agent Smith codicem custodit, sed Zion machinis resistit.</p>
-                            <img src="<?= asset("assets/img/test/dummy04.avif") ?>" alt="Matrix" />
-                        </a>
-                    </div>
-
-                    <div class="modulePersonal01">
-                        <div>
-                            <img src="<?= asset("assets/img/icons/truck.svg") ?>" alt="" />
-                            <h4>modulePersonal01 · Item 01</h4>
-                        </div>
-                        <div>
-                            <img src="<?= asset("assets/img/icons/tools.svg") ?>" alt="" />
-                            <h4>modulePersonal01 · Item 02</h4>
-                        </div>
-                        <div>
-                            <img src="<?= asset("assets/img/icons/clip.svg") ?>" alt="" />
-                            <h4>modulePersonal01 · Item 03</h4>
-                        </div>
-                        <div>
-                            <img src="<?= asset("assets/img/icons/bag.svg") ?>" alt="" />
-                            <h4>modulePersonal01 · Item 04</h4>
-                        </div>
-                        <div>
-                            <img src="<?= asset("assets/img/icons/money.svg") ?>" alt="" />
-                            <h4>modulePersonal01 · Item 05</h4>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="artAcordeon01">
-                    <div class="cabecera">
-                        <div>
-                            <h3>artAcordeon01</h3>
-                            <p>
-                                Matrix ipsum dolor sit amet, consectetur adipisicing elit. Neo eligendi veritatis
-                                codicem et simulacrum.
-                            </p>
-                            <p>
-                                Morpheus quaerat optionem, pillula rubra aperiam systema et realitatem. Trinity navigat
-                                dum Agent Smith codicem custodit.
-                            </p>
-                        </div>
-                        <img src="<?= asset("assets/img/test/dummy02.avif") ?>" alt="Matrix" />
-                    </div>
-                    <div class="contenedor">
-                        <div class="ficha">
-                            <h4>Matrix quaestio 01</h4>
-                            <p class="respuesta">
-                                Matrix ipsum dolor sit amet. Neo eligendi pillulam rubram et veritatem post codicem
-                                invenit.
-                            </p>
-                            <span class="mostrar boton">Mostrar más</span>
-                        </div>
-                        <div class="ficha">
-                            <h4>Matrix quaestio 02</h4>
-                            <p class="respuesta">
-                                Morpheus quaerat optionem et simulacrum aperit. Machinae codicem regunt, sed Zion
-                                resistit.
-                            </p>
-                            <span class="mostrar boton">Mostrar más</span>
-                        </div>
-                        <div class="ficha">
-                            <h4>Matrix quaestio 03</h4>
-                            <p class="respuesta">Trinity per systema navigat, dum Neo leges simulacri mutare discit.</p>
-                            <span class="mostrar boton">Mostrar más</span>
-                        </div>
-                        <div class="ficha">
-                            <h4>Matrix quaestio 04</h4>
-                            <p class="respuesta">Agent Smith recusandae libertatem et multiplicat se intra Matrix.</p>
-                            <span class="mostrar boton">Mostrar más</span>
-                        </div>
-                        <div class="ficha">
-                            <h4>Matrix quaestio 05</h4>
-                            <p class="respuesta">Oraculum responsum non imponit; electio viam ante Neo revelat.</p>
-                            <span class="mostrar boton">Mostrar más</span>
-                        </div>
-                        <div class="ficha">
-                            <h4>Matrix quaestio 06</h4>
-                            <p class="respuesta">
-                                Zion vigilat et homines contra machinas ultimam realitatem defendunt.
-                            </p>
-                            <span class="mostrar boton">Mostrar más</span>
-                        </div>
-                    </div>
-                </article>
-            </section>
-
-            <section id="section3">
-                <h2>Artículo 16</h2>
-
-                <article class="art16">
-                    <div>
-                        <h3>Artículo 16 · Variante 01</h3>
-
-                        <p>
-                            Matrix ipsum dolor sit amet, consectetur adipisicing elit. Neo eligendi veritatis codicem et
-                            simulacrum. Morpheus quaerat optionem, pillula rubra aperiam systema et realitatem. Trinity
-                            navigat per lineas codicis dum machinae architecto mundum regunt.
-                        </p>
-
-                        <p>Agent Smith recusandae libertatem, sed Zion veritatem defendit.</p>
-
-                        <a href="#" class="boton">CTA</a>
-                    </div>
-
-                    <div>
-                        <img src="<?= asset("assets/img/test/dummy01.avif") ?>" alt="Matrix" />
-                    </div>
-                </article>
-
-                <article class="art16 invert">
-                    <div>
-                        <h3>Artículo 16 · Variante invertida</h3>
-
-                        <p>
-                            Matrix ipsum dolor sit amet, consectetur adipisicing elit. Morpheus quaerat optionem et Neo
-                            codicem sequitur. Pillula rubra simulacrum frangit, dum Trinity ostium ad realitatem
-                            invenit.
-                        </p>
-
-                        <p>Machinae systema custodiunt, sed electio cursum mutat.</p>
-
-                        <a href="#" class="boton">CTA</a>
-                    </div>
-
-                    <div>
-                        <img src="<?= asset("assets/img/test/dummy02.avif") ?>" alt="Matrix" />
-                    </div>
-                </article>
-
-                <article class="art16">
-                    <div>
-                        <h3>Artículo 16 · Variante 03</h3>
-
-                        <p>
-                            Matrix ipsum dolor sit amet, consectetur adipisicing elit. Neo eligendi veritatem et leges
-                            mundi virtualis superat. Oraculum quaestionem relinquit, Morpheus fidem servat et Zion
-                            vigilat.
-                        </p>
-
-                        <p>Codex fluit et simulacrum novam viam demonstrat.</p>
-
-                        <a href="#" class="boton">CTA</a>
-                    </div>
-
-                    <div>
-                        <img src="<?= asset("assets/img/test/dummy03.avif") ?>" alt="Matrix" />
-                    </div>
-                </article>
-
-                <article class="art16 invert">
-                    <div>
-                        <h3>Artículo 16 · Variante invertida 04</h3>
-
-                        <p>
-                            Matrix ipsum dolor sit amet, consectetur adipisicing elit. Trinity codicem legit et Agent
-                            Smith intra systema multiplicatur. Neo autem realitatem eligit et machinarum ordinem
-                            recusat.
-                        </p>
-
-                        <p>Pillula rubra viam aperit; nulla electio sine consequentia manet.</p>
-
-                        <a href="#" class="boton">CTA</a>
-                    </div>
-
-                    <div>
-                        <img src="<?= asset("assets/img/test/dummy04.avif") ?>" alt="Matrix" />
-                    </div>
-                </article>
-            </section>
-
-            <section id="section4">
-                <h2>artSlider01</h2>
-
-                <article class="artSlider01" aria-label="Carrusel de productos">
-                    <div class="artSlider01__visor">
-                        <div class="artSlider01__pista">
-                            <div class="artSlider01__slide">
-                                <h3>Matrix ipsum 01</h3>
-                                <img src="<?= asset("assets/img/test/dummy01.avif") ?>" alt="Matrix" />
+                        <article class="art10">
+                            <h3>Lugares y figuras del sistema · art10</h3>
+                            <div class="matrix-items">
+                                <?php foreach ($places as [$name, $description, $icon]): ?>
+                                    <div class="ficha">
+                                        <img src="<?= asset("assets/img/icons/" . $icon) ?>" alt="" width="30" height="30">
+                                        <h4><?= e($name) ?></h4>
+                                        <p><?= e($description) ?></p>
+                                    </div>
+                                <?php endforeach; ?>
                             </div>
-                            <div class="artSlider01__slide">
-                                <h3>Matrix ipsum 02</h3>
-                                <img src="<?= asset("assets/img/test/dummy03.avif") ?>" alt="Matrix" />
-                            </div>
+                        </article>
 
-                            <div class="artSlider01__slide">
-                                <h3>Matrix ipsum 03</h3>
-                                <img src="<?= asset("assets/img/test/dummy04.avif") ?>" alt="Matrix" />
+                        <article class="art11">
+                            <h3>El espacio en Matrix · art11</h3>
+                            <?php foreach ([3, 5, 4, 2, 6, 1] as $frame): ?>
+                                <div>
+                                    <img src="<?= asset($framePath . $frame . ".webp") ?>" alt="<?= e($frames[$frame]) ?>" title="<?= e($frames[$frame]) ?>" width="480" height="207" loading="lazy" decoding="async">
+                                </div>
+                            <?php endforeach; ?>
+                        </article>
+
+                        <article class="art12">
+                            <h3>La tripulación y sus adversarios · art12</h3>
+                            <div>
+                                <?php foreach ($people as [$name, $description, $frame]): ?>
+                                    <div class="ficha">
+                                        <img src="<?= asset($framePath . $frame . ".webp") ?>" alt="" width="480" height="207" loading="lazy" decoding="async">
+                                        <div>
+                                            <h4><?= e($name) ?></h4>
+                                            <p><?= e($description) ?></p>
+                                        </div>
+                                    </div>
+                                <?php endforeach; ?>
                             </div>
+                        </article>
+
+                        <article class="art13">
+                            <img src="<?= asset($framePath . "1.webp") ?>" alt="<?= e($frames[1]) ?>" title="<?= e($frames[1]) ?>" width="480" height="207" loading="lazy" decoding="async">
+                            <div>
+                                <p>art13</p>
+                                <h3>Una ciudad de apariencia normal</h3>
+                                <p>La primera Matrix hace que el engaño resulte familiar. Oficinas, calles y estaciones primero parecen cotidianas y después ofrecen salidas inesperadas.</p>
+                            </div>
+                        </article>
+
+                        <article class="art13 upsidedown">
+                            <img src="<?= asset($framePath . "5.webp") ?>" alt="<?= e($frames[5]) ?>" title="<?= e($frames[5]) ?>" width="480" height="207" loading="lazy" decoding="async">
+                            <div>
+                                <p>art13 · variante invertida</p>
+                                <h3>Mirar hacia arriba</h3>
+                                <p>Las torres de la ciudad forman el marco de la acción y sitúan al espectador a ras de suelo.</p>
+                            </div>
+                        </article>
+
+                        <article class="art14">
+                            <div class="content">
+                                <h3>Mandos y conexiones · art14</h3>
+                                <p>Dentro del Nabucodonosor, los operadores siguen lo que ocurre a través del código. Para la tripulación conectada, lo que los operadores ven en los monitores toma la forma de calles y edificios.</p>
+                            </div>
+                        </article>
+
+                        <article class="art15">
+                            <div>
+                                <h3>La trilogía original · art15</h3>
+                                <p>Tres fichas para recorrer la historia principal de Zion y Matrix.</p>
+                            </div>
+                            <div>
+                                <?php foreach ($films as [$slug, $title, $year, $description]): ?>
+                                    <a class="item" href="<?= url($filmPath . "/" . $slug) ?>" title="<?= e("Leer la ficha de " . $title) ?>">
+                                        <h4><?= e($title) ?></h4>
+                                        <img src="<?= asset("assets/img/views/film-" . $slug . ".webp") ?>" alt="" width="960" height="540" loading="lazy" decoding="async">
+                                        <p><?= e($description) ?></p>
+                                    </a>
+                                <?php endforeach; ?>
+                            </div>
+                        </article>
+
+                        <article class="art16">
+                            <div>
+                                <p>art16</p>
+                                <h3>El cuerpo en la simulación</h3>
+                                <p>Las escenas de entrenamiento convierten la destreza física en una prueba de confianza. Neo aprende a cuestionar incluso sus reacciones automáticas.</p>
+                            </div>
+                            <div>
+                                <img src="<?= asset($framePath . "4.webp") ?>" alt="<?= e($frames[4]) ?>" title="<?= e($frames[4]) ?>" width="480" height="207" loading="lazy" decoding="async">
+                            </div>
+                        </article>
+
+                        <article class="art16 invert">
+                            <div>
+                                <p>art16 · variante invertida</p>
+                                <h3>Salidas de emergencia</h3>
+                                <p>Los teléfonos fijos funcionan como puntos de regreso al mundo exterior. Alcanzarlos convierte un objeto de uso diario en parte de la huida.</p>
+                            </div>
+                            <div>
+                                <img src="<?= asset($framePath . "6.webp") ?>" alt="<?= e($frames[6]) ?>" title="<?= e($frames[6]) ?>" width="480" height="207" loading="lazy" decoding="async">
+                            </div>
+                        </article>
+                    </section>
+
+                    <section aria-labelledby="showroom-art17">
+                        <h2 id="showroom-art17">Tarjeta de película · art17</h2>
+                        <div class="showroom-tarjetas">
+                            <?php foreach (array_slice($films, 0, 2) as [$slug, $title, $year, $description]): ?>
+                                <article class="art17">
+                                    <a href="<?= url($filmPath . "/" . $slug) ?>" title="<?= e("Leer la ficha de " . $title) ?>">
+                                        <figure>
+                                            <img src="<?= asset("assets/img/views/film-" . $slug . ".webp") ?>" alt="" width="960" height="540" loading="lazy" decoding="async">
+                                            <figcaption><?= e($year) ?></figcaption>
+                                        </figure>
+                                        <div>
+                                            <h3><?= e($title) ?></h3>
+                                            <p><?= e($description) ?></p>
+                                            <span aria-hidden="true">↗</span>
+                                        </div>
+                                    </a>
+                                </article>
+                            <?php endforeach; ?>
                         </div>
-                    </div>
+                    </section>
 
-                    <button class="artSlider01__arrow artSlider01__arrow--prev">&lsaquo;</button>
-                    <button class="artSlider01__arrow artSlider01__arrow--next">&rsaquo;</button>
+                    <section id="galerias" aria-labelledby="galerias-titulo">
+                        <h2 id="galerias-titulo">Galerías y grupos de imágenes</h2>
+                        <article class="artGrid">
+                            <h3>Fotogramas de Matrix · artGrid</h3>
+                            <?php foreach ([3, 1, 2, 4, 6, 5] as $frame): ?>
+                                <figure>
+                                    <img src="<?= asset($framePath . $frame . ".webp") ?>" alt="<?= e($frames[$frame]) ?>" title="<?= e($frames[$frame]) ?>" width="480" height="207" loading="lazy" decoding="async">
+                                </figure>
+                            <?php endforeach; ?>
+                        </article>
+                        <?php foreach ([
+                            ["carrusel-ciudad", "Alturas de la ciudad · artSlider01", [5 => "La vista desde la calle", 4 => "Por encima de las azoteas", 6 => "El patio desde arriba"]],
+                            ["carrusel-neo", "El entrenamiento de Neo · artSlider01", [2 => "La práctica en el dojo", 1 => "El ejercicio de la mujer de rojo"]],
+                        ] as [$carouselId, $carouselTitle, $slides]): ?>
+                            <article class="artSlider01" aria-labelledby="<?= e($carouselId) ?>">
+                                <h3 id="<?= e($carouselId) ?>"><?= e($carouselTitle) ?></h3>
+                                <div data-slider-viewport>
+                                    <div data-slider-track>
+                                        <?php foreach ($slides as $frame => $caption): ?>
+                                            <figure>
+                                                <img src="<?= asset($framePath . $frame . ".webp") ?>" alt="<?= e($frames[$frame]) ?>" title="<?= e($frames[$frame]) ?>" width="480" height="207" loading="lazy" decoding="async">
+                                                <figcaption><?= e($caption) ?></figcaption>
+                                            </figure>
+                                        <?php endforeach; ?>
+                                    </div>
+                                </div>
+                                <button type="button" data-slider-prev aria-label="Fotograma anterior">‹</button>
+                                <div>
+                                    <?php foreach ($slides as $caption): ?>
+                                        <button type="button" data-slider-dot aria-label="<?= e("Mostrar " . mb_strtolower($caption)) ?>"></button>
+                                    <?php endforeach; ?>
+                                </div>
+                                <button type="button" data-slider-next aria-label="Fotograma siguiente">›</button>
+                                <output data-slider-status></output>
+                            </article>
+                        <?php endforeach; ?>
+                        <ul class="modulePersonal01" aria-label="Temas del archivo">
+                            <?php foreach ([["Simulación", "grid.svg"], ["Tripulación", "persons.svg"], ["Zion", "home-solid.svg"]] as [$label, $icon]): ?>
+                                <li>
+                                    <img src="<?= asset("assets/img/icons/" . $icon) ?>" alt="" width="32" height="32">
+                                    <span><?= e($label) ?></span>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </section>
 
-                    <div class="artSlider01__track">
-                        <div class="artSlider01__track__dot active"></div>
-                        <div class="artSlider01__track__dot"></div>
-                        <div class="artSlider01__track__dot"></div>
-                    </div>
-                </article>
-            </section>
+                    <section id="controles" aria-labelledby="controles-titulo">
+                        <h2 id="controles-titulo">Controles y formulario</h2>
+                        <article class="artAcordeon01">
+                            <h3>Preguntas sobre la saga · artAcordeon01</h3>
+                            <?php foreach ($questions as [$question, $answer]): ?>
+                                <details>
+                                    <summary><?= e($question) ?></summary>
+                                    <p><?= e($answer) ?></p>
+                                </details>
+                            <?php endforeach; ?>
+                        </article>
 
-            <section id="section5">
-                <h2 data-lang="encabezado">artGrid</h2>
+                        <article class="artForm02">
+                            <h3>Formulario de consulta · artForm02</h3>
+                            <div>
+                                <div class="contenedor-form">
+                                    <div id="modal_envio" hidden>
+                                        <p id="h3_modal_envio"></p>
+                                        <p id="p_modal_envio"></p>
+                                        <button class="boton" id="boton_modal_envio" type="button">Probar de nuevo</button>
+                                    </div>
+                                    <form id="idForAjax" method="post" data-demo>
+                                        <p class="error" id="errorForm02" aria-live="polite"></p>
+                                        <label for="nombreAjax">Nombre</label>
+                                        <input type="text" id="nombreAjax" name="nombre" autocomplete="off" required>
+                                        <label for="mensajeAjax">¿Qué quieres preguntar sobre Matrix?</label>
+                                        <textarea name="mensaje" id="mensajeAjax" required></textarea>
+                                        <label for="respuestaajax">Resultado de la operación</label>
+                                        <div class="horizontal">
+                                            <span id="num1ajax"></span>
+                                            <span id="operadorajax"></span>
+                                            <span id="num2ajax"></span>
+                                            <input type="text" id="respuestaajax" name="respUser" inputmode="numeric" autocomplete="off" required>
+                                            <input type="hidden" name="respSystem" id="respSystemajax">
+                                        </div>
+                                        <input type="hidden" name="lang" value="es">
+                                        <button class="boton" id="botonEnviarAjax" type="submit">Probar formulario</button>
+                                    </form>
+                                    <div class="moduloLoader01" id="moduloLoader01" hidden aria-hidden="true"></div>
+                                </div>
+                                <div class="contenedor-info">
+                                    <p>Prueba con un nombre ficticio y una pregunta sobre la saga. El catálogo muestra la confirmación en la propia página.</p>
+                                    <a href="<?= url("/es/contacto") ?>" title="Abrir el formulario de contacto del Archivo Matrix">Abrir la página de contacto</a>
+                                </div>
+                            </div>
+                        </article>
+                    </section>
+                </main>
 
-                <article class="artGrid">
-                    <div>
-                        <img src="<?= asset("assets/img/test/dummy01.avif") ?>" alt="Matrix" />
-                    </div>
-                    <div>
-                        <img src="<?= asset("assets/img/test/dummy02.avif") ?>" alt="Matrix" />
-                    </div>
-                    <div>
-                        <img src="<?= asset("assets/img/test/dummy03.avif") ?>" alt="Matrix" />
-                    </div>
-                    <div>
-                        <img src="<?= asset("assets/img/test/dummy04.avif") ?>" alt="Matrix" />
-                    </div>
-                    <div>
-                        <img src="<?= asset("assets/img/test/dummy01.avif") ?>" alt="Matrix" />
-                    </div>
-                    <div>
-                        <img src="<?= asset("assets/img/test/dummy02.avif") ?>" alt="Matrix" />
-                    </div>
-                </article>
-
-                <div class="modulePersonal01">
-                    <div>
-                        <h4 data-lang>modulePersonal01 · Item 01</h4>
-                        <img src="<?= asset("assets/img/icons/truck.svg") ?>" alt="" />
-                    </div>
-                    <div>
-                        <h4>modulePersonal01 · Item 02</h4>
-                        <img src="<?= asset("assets/img/icons/tools.svg") ?>" alt="" />
-                    </div>
-                    <div>
-                        <h4>modulePersonal01 · Item 03</h4>
-                        <img src="<?= asset("assets/img/icons/clip.svg") ?>" alt="" />
-                    </div>
-                    <div>
-                        <h4>modulePersonal01 · Item 04</h4>
-                        <img src="<?= asset("assets/img/icons/bag.svg") ?>" alt="" />
-                    </div>
-                    <div>
-                        <h4>modulePersonal01 · Item 05</h4>
-                        <img src="<?= asset("assets/img/icons/money.svg") ?>" alt="" />
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <?php require app_path("includes/es/footer.php"); ?>
+                <?php require app_path("includes/es/footer.php"); ?>
+            </div>
+        </div>
     </body>
 </html>

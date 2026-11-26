@@ -4,10 +4,9 @@ import "./resources/_global.js";
 import "./resources/_artForm02.js";
 
 import artSlider from "./resources/_artSlider.js";
-
-import { artAcordeon01 } from "./resources/_artAcordeon01.js";
+import { moduloLluvia01 } from "./resources/_moduloLluvia01.js";
 
 document.addEventListener("DOMContentLoaded", () => {
-    artAcordeon01();
     artSlider();
+    moduloLluvia01();
 });

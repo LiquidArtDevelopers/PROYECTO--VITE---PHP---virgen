@@ -1,140 +1,56 @@
 @use "config" as c;
 
-// estilos de esta sección 1
-
 .sect01 {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    row-gap: 1.5rem;
-    @media only screen and (min-width: c.$tablet) {
-        & {
-            row-gap: 2rem;
+    > article {
+        width: min(calc(100% - 2 * c.$gutter), c.$content-width);
+        display: grid;
+        align-items: stretch;
+        gap: clamp(1rem, 3vw, 2.5rem);
+
+        > div:first-child {
+            display: grid;
+            align-content: start;
+            justify-items: start;
+            gap: 1.25rem;
         }
-    }
-    @media only screen and (min-width: c.$desktop) {
-        & {
-            row-gap: 3rem;
-        }
-    }
-    article {
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: flex-start;
-        row-gap: 2rem;
-        @media only screen and (min-width: c.$tablet) {
-            & {
-                flex-direction: row;
-                align-items: stretch;
-                justify-content: space-between;
-            }
-        }
-        @media only screen and (min-width: c.$desktop) {
-            & {
-                width: 80%;
-            }
-        }
-        // div de textos
-        > :nth-child(1) {
-            width: 100%;
-            padding: 0 c.$padMin;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            justify-content: flex-start;
-            row-gap: 2rem;
-            @media only screen and (min-width: c.$tablet) {
-                & {
-                    width: 46%;
-                    row-gap: 2.5rem;
-                }
-            }
-            @media only screen and (min-width: c.$desktop) {
-                & {
-                    padding: initial;
-                }
-            }
-            h3 {
-                color: c.$color01;
-                font-size: clamp(1.2rem, 5vw, 4rem);
-                font-weight: 400;
-                font-family: c.$fuenteTextos;
-            }
-            p {
-                color: c.$color01bis;
-            }
-            > span {
-                width: 90%;
-                height: 1.5px;
-                background-color: c.$color01bis;
-            }
-            .cards {
-                width: 100%;
-                display: flex;
-                flex-direction: column;
-                align-items: flex-start;
-                justify-content: flex-start;
-                gap: 1rem;
-                @media only screen and (min-width: c.$tablet) {
-                    & {
-                        flex-direction: row;
-                        justify-content: space-between;
-                    }
-                }
-                .card {
-                    width: 100%;
-                    display: flex;
-                    flex-direction: column;
-                    align-items: flex-start;
-                    justify-content: flex-start;
-                    row-gap: 1.5rem;
-                    @media only screen and (min-width: c.$tablet) {
-                        & {
-                            width: 45%;
-                        }
-                    }
-                    > img {
-                        // border-radius: 50%;
-                        width: 40px;
-                        height: 40px;
-                        object-fit: contain;
-                    }
-                    h4 {
-                    }
-                    p {
-                        font-size: 0.9em;
-                    }
-                }
-            }
-        }
-        // div de la imagen
-        > :nth-child(2) {
+
+        > div:nth-child(2) {
             overflow: hidden;
-            border-radius: 80px;
-            width: 100%;
-            height: 40dvh;
-            position: relative;
-            @media only screen and (min-width: c.$tablet) {
-                & {
-                    width: 46%;
-                    height: initial;
-                }
-            }
-            > img {
-                position: absolute;
+            border: 1px solid c.$line;
+
+            img {
                 width: 100%;
                 height: 100%;
+                aspect-ratio: 16 / 9;
                 object-fit: cover;
-                object-position: center;
-                transition: 1s;
+            }
+        }
 
-                &:hover {
-                    transform: scale(1.1);
-                }
+        @media (min-width: c.$tablet) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .cards {
+        display: grid;
+        width: 100%;
+        gap: .65rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+
+        > div {
+            display: grid;
+            justify-items: start;
+            align-content: start;
+            gap: .45rem;
+            padding: 1rem;
+            border: 1px solid c.$line;
+            background: c.$surface-raised;
+
+            > img {
+                width: 1.5rem;
+                height: 1.5rem;
+                object-fit: contain;
+                filter: c.$color03svg;
             }
         }
     }

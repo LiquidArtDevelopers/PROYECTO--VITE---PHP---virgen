@@ -8,3 +8,21 @@ matrix-3.webp: https://frames.shotspot.pro/pub/UzMHgce_ZivcS1vFiycdFL.webp
 matrix-4.webp: https://frames.shotspot.pro/pub/i-M4h2dZnQFtszBw4RKKHq.webp
 matrix-5.webp: https://frames.shotspot.pro/pub/961vHr0822p67BLbF4S4YS.webp
 matrix-6.webp: https://frames.shotspot.pro/pub/uET2xqRt3X7OM2RdTCp091.webp
+
+Portada de Archivo Matrix
+matrix-hero.webp y matrix-hero-small.webp: fotograma de The Matrix (1999), Neo y Trinity en el vestíbulo.
+    https://www.maketheswitch.com.au/article/review-the-matrix-the-iconic-action-masterpiece-revisited
+
+Fotogramas de las fichas
+film-matrix.webp: Trinity con el teléfono en The Matrix (1999).
+    https://stillslab.com/gallery/the-matrix
+film-matrix-reloaded.webp: Trinity en moto en The Matrix Reloaded (2003).
+    https://www.cinestar.de/film/matrix-reloaded
+film-matrix-revolutions.webp: Trinity a bordo de la nave en The Matrix Revolutions (2003).
+    https://stillslab.com/gallery/the-matrix-revolutions
+film-matrix-resurrections.webp: Bugs en The Matrix Resurrections (2021).
+    https://stillslab.com/gallery/the-matrix-resurrections
+film-animatrix.webp: imagen de la vista previa de The Animatrix (2003).
+    https://tv.apple.com/us/movie/the-animatrix/umc.cmc.4h6fc2rhmaw95u87x3mbdalw5
+
+Los derechos de estos fotogramas pertenecen a sus titulares.

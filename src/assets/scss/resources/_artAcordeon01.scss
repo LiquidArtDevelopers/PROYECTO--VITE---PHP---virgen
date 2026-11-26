@@ -1,105 +1,90 @@
 @use "config" as c;
 
 .artAcordeon01 {
-    width: 100%;
-    padding: 0 1.5rem;
+    display: grid;
+    gap: .75rem;
+    width: min(calc(100% - 2 * c.$gutter), 52rem);
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    row-gap: 2rem;
+    > :is(h2, h3) {
+        margin-bottom: .5rem;
+    }
 
-    @media only screen and (min-width: c.$desktop) {
-        width: 80%;
-        padding: initial;
+    > details,
+    .ficha {
+        background: c.$surface-raised;
+        border: 1px solid c.$line;
+
+        > p {
+            padding: 0 1rem 1rem;
+        }
+    }
+
+    summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .8rem;
+        min-height: 3.1rem;
+        padding: .85rem 1rem;
+        color: c.$ink;
+        font-weight: 700;
+        list-style: none;
+        cursor: pointer;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &::after {
+            content: "+";
+            color: c.$accent;
+            font: 1.2rem/1 c.$font-mono;
+        }
+    }
+
+    details[open] > summary::after {
+        content: "−";
     }
 
     .cabecera {
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        row-gap: 1.5rem;
-        @media only screen and (min-width: c.$tablet) {
-            width: 80%;
-            flex-direction: row;
-            align-items: center;
-            row-gap: initial;
-            column-gap: 2rem;
+        display: grid;
+        align-items: center;
+        gap: 1rem;
+
+        > div {
+            display: grid;
+            gap: .7rem;
         }
 
-        > :nth-child(1) {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            row-gap: 2rem;
-            @media only screen and (min-width: c.$tablet) {
-                width: 50%;
-            }
-        }
         > img {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
-            @media only screen and (min-width: c.$tablet) {
-                width: 50%;
-            }
+            border: 1px solid c.$line;
+        }
+
+        @media (min-width: c.$tablet) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
     }
 
     .contenedor {
-        // background-color: aquamarine;
-        width: 100%;
-
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-        gap: 1.5rem;
-        flex-wrap: wrap;
-        align-items: flex-start;
-        @media only screen and (min-width: c.$desktop) {
-            gap: 3rem;
-        }
+        display: grid;
+        gap: .75rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
 
         .ficha {
-            background-color: c.$color00bis;
-            width: 90%;
-            padding: 1.5rem;
-
-            display: flex;
-            flex-direction: column;
-            row-gap: 1.5rem;
-            align-items: center;
-
-            @media only screen and (min-width: c.$tablet) {
-                width: 40%;
-                min-width: 350px;
-            }
-            @media only screen and (min-width: c.$desktop) {
-                width: 28%;
-                min-width: 400px;
-            }
-
-            > :nth-child(1) {
-                font-size: clamp(1.2rem, 3vw, 1.4rem);
-                color: c.$color02;
-            }
+            display: grid;
+            align-content: start;
+            justify-items: start;
+            gap: .75rem;
+            padding: 1rem;
 
             > p {
-                height: 0;
-                overflow: hidden;
-                opacity: 0;
-                transition: ease-in-out 0.5s;
-                interpolate-size: allow-keywords;
-                &::-webkit-scrollbar {
-                    display: none;
+                display: none;
+                padding: 0;
+
+                &.open {
+                    display: block;
                 }
-            }
-            .open {
-                height: auto;
-                max-height: 400px;
-                overflow-y: scroll;
-                opacity: 1;
             }
         }
     }

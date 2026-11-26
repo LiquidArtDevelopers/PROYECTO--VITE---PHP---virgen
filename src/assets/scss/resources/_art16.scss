@@ -1,71 +1,54 @@
 @use "config" as c;
 
-// Si en el contenedor principal añadimos además la clase "invert" cponseguiremos revertir el orden de los items. Práctico para cuando usamos varias veces seguidas este recurso dentro de una sección.
-
 .art16 {
-    // background-color: aquamarine;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    row-gap: 1.5rem;
-    // background-color: aquamarine;
-    @media only screen and (min-width: c.$tablet) {
-        width: 80%;
-        flex-direction: row;
-        align-items: stretch; //aquí va temita
-        justify-content: center;
+    display: grid;
+    align-items: stretch;
+    width: min(calc(100% - 2 * c.$gutter), c.$content-width);
+    gap: clamp(1.1rem, 4vw, 3rem);
+
+    > div:first-child {
+        display: grid;
+        align-content: center;
+        justify-items: start;
+        gap: .9rem;
+        min-width: 0;
+
+        > :is(h2, h3) {
+            font-size: clamp(1.85rem, 4vw, 3.25rem);
+            text-wrap: balance;
+        }
+
+        > p:first-child {
+            color: c.$accent;
+            font: .78rem/1.5 c.$font-mono;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        > a {
+            margin-top: .35rem;
+        }
     }
 
-    > :nth-child(1) {
-        // background-color: antiquewhite;
-        width: 100%;
-        padding: 0 1.5rem;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-start;
-        row-gap: 1.5rem;
-        @media only screen and (min-width: c.$tablet) {
-            width: 50%;
-            padding: 1.5rem 0;
-            padding-right: 1.5rem;
-            row-gap: 2rem;
-        }
-        > :nth-child(1) {
-            text-align: center;
-            @media only screen and (min-width: c.$tablet) {
-                align-self: start;
-            }
-        }
-    }
-    > :nth-child(2) {
-        width: 100%;
-        height: 50dvh;
-        // background-color: chartreuse;
+    > div:nth-child(2) {
         overflow: hidden;
-        position: relative;
-        @media only screen and (min-width: c.$tablet) {
-            width: 50%;
-            height: initial;
-        }
+        background: c.$surface-raised;
+        border: 1px solid c.$line;
+
         > img {
+            display: block;
             width: 100%;
             height: 100%;
+            aspect-ratio: 16 / 9;
             object-fit: cover;
-            object-position: center;
-            position: absolute;
-            // border-radius: 20px;
         }
     }
-    &.invert {
-        > :nth-child(1) {
-            @media only screen and (min-width: c.$tablet) {
-                order: 1;
-                padding-left: 1.5rem;
-                padding-right: initial;
-            }
+
+    @media (min-width: c.$tablet) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        &.invert > div:first-child {
+            order: 1;
         }
     }
 }

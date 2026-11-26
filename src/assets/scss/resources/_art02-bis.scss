@@ -1,78 +1,57 @@
 @use "config" as c;
 
-// todo el css de el artículo 02
-
 .art02-bis {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    row-gap: 2rem;
-    @media only screen and (min-width: c.$desktop) {
-        & {
-            width: 80%;
-            row-gap: 4rem;
-        }
-    }
+    display: grid;
+    width: min(calc(100% - 2 * c.$gutter), c.$content-width);
+    gap: 1rem;
+
     .textos {
-        width: 100%;
-        padding: c.$padMin;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-start;
-        row-gap: 1.5rem;
-        @media only screen and (min-width: c.$tablet) {
-            & {
-                width: 80%;
-                row-gap: 2rem;
-            }
-        }
-        @media only screen and (min-width: c.$desktop) {
-            & {
-                width: 60%;
-                row-gap: 2.5rem;
-            }
-        }
+        display: grid;
+        justify-items: start;
+        max-width: 65ch;
+        gap: .75rem;
     }
 
     .imagenes {
-        width: 100%;
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1rem;
-
-        flex-wrap: wrap;
+        display: grid;
+        gap: .65rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
 
         > a {
-            width: 100%;
-            height: 30dvh;
             position: relative;
-            @media only screen and (min-width: c.$tablet) {
-                & {
-                    width: 32%;
-                    height: calc(32dvw * 0.8);
-                }
+            isolation: isolate;
+            display: grid;
+            align-items: end;
+            min-width: 0;
+            aspect-ratio: 16 / 10;
+            padding: 1rem;
+            overflow: hidden;
+            border: 1px solid c.$line;
+
+            &::after {
+                position: absolute;
+                inset: 0;
+                z-index: -1;
+                content: "";
+                background: linear-gradient(0deg, #0a100bf2, transparent 70%);
             }
+
+            &:is(:hover, :focus-visible) {
+                border-color: c.$accent;
+            }
+
             img {
+                position: absolute;
+                inset: 0;
+                z-index: -2;
                 width: 100%;
                 height: 100%;
                 object-fit: cover;
-                object-position: center;
-                border-radius: 10px;
             }
-            > :nth-child(2) {
-                position: absolute;
-                color: c.$color00;
-                text-shadow: 0px 0px 10px black;
-                font-size: clamp(1rem, 3vw, 4rem);
-                z-index: 10;
-                top: 50%;
-                left: 50%;
-                transform: translate(-50%, -50%);
+
+            h4 {
+                color: c.$ink;
+                font-size: clamp(1.05rem, 2vw, 1.55rem);
             }
         }
     }

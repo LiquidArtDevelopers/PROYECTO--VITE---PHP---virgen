@@ -18,7 +18,6 @@ if (formulario) {
             tiempoAgotado: "El servidor ha tardado demasiado en responder. Inténtalo de nuevo.",
             confirmacion: (nombre) => `Hemos recibido tu consulta, ${nombre}. Te responderemos lo antes posible.`,
         };
-    const botonEnviar = formulario.querySelector("#botonEnviarAjax");
     const controles = formulario.querySelectorAll("input, textarea, button");
     const errorFormulario = document.querySelector("#errorForm02");
     const loader = document.querySelector("#moduloLoader01");
@@ -30,20 +29,34 @@ if (formulario) {
     generarCaptcha();
 
     botonModal?.addEventListener("click", function () {
+        modalEnvio.hidden = true;
         modalEnvio.style.display = "none";
+        formulario.hidden = false;
         formulario.style.display = "flex";
         formulario.reset();
         cambiarEstadoFormulario(false);
         generarCaptcha();
+        formulario.querySelector("input:not([type=hidden])")?.focus();
     });
 
     formulario.addEventListener("submit", function (evento) {
         evento.preventDefault();
 
         const camposFormulario = new FormData(formulario);
+        mostrarError("");
+
+        if (formulario.hasAttribute("data-demo")) {
+            if (camposFormulario.get("respUser").trim() !== camposFormulario.get("respSystem")) {
+                mostrarError("Comprueba el resultado de la operación.");
+                formulario.querySelector("#respuestaajax").focus();
+                return;
+            }
+            mostrarConfirmacion("Vista previa del formulario", "La prueba se ha completado en el catálogo.");
+            return;
+        }
+
         const xmlhttp = new XMLHttpRequest();
 
-        mostrarError("");
         cambiarEstadoFormulario(true);
 
         xmlhttp.open("POST", formulario.action, true);
@@ -74,10 +87,7 @@ if (formulario) {
             }
 
             cambiarEstadoFormulario(false);
-            formulario.style.display = "none";
-            modalEnvio.style.display = "flex";
-            tituloModal.innerText = respuesta.mensaje;
-            textoModal.innerText = textos.confirmacion(respuesta.param3);
+            mostrarConfirmacion(respuesta.mensaje, textos.confirmacion(respuesta.param3));
         };
 
         xmlhttp.onerror = function () {
@@ -94,13 +104,23 @@ if (formulario) {
     });
 
     function cambiarEstadoFormulario(enviando) {
+        loader.hidden = !enviando;
         loader.style.display = enviando ? "initial" : "none";
-        formulario.style.filter = enviando ? "blur(2px)" : "initial";
-        botonEnviar.style.pointerEvents = enviando ? "none" : "initial";
+        formulario.setAttribute("aria-busy", String(enviando));
 
         controles.forEach(function (control) {
             control.disabled = enviando;
         });
+    }
+
+    function mostrarConfirmacion(titulo, mensaje) {
+        formulario.hidden = true;
+        formulario.style.display = "none";
+        modalEnvio.hidden = false;
+        modalEnvio.style.display = "flex";
+        tituloModal.innerText = titulo;
+        textoModal.innerText = mensaje;
+        botonModal?.focus();
     }
 
     function mostrarError(mensaje) {
@@ -113,8 +133,8 @@ if (formulario) {
         const operador = formulario.querySelector("#operadorajax");
         const respuestaSistema = formulario.querySelector("#respSystemajax");
 
-        const valor1 = Math.floor(Math.random() * 10);
-        const valor2 = Math.floor(Math.random() * 10);
+        let valor1 = Math.floor(Math.random() * 10);
+        let valor2 = Math.floor(Math.random() * 10);
         const operacion = Math.floor(Math.random() * 3);
         let resultado;
 
@@ -122,11 +142,12 @@ if (formulario) {
             resultado = valor1 + valor2;
             operador.innerText = "+";
         } else if (operacion === 1) {
+            if (valor2 > valor1) [valor1, valor2] = [valor2, valor1];
             resultado = valor1 - valor2;
-            operador.innerText = "-";
+            operador.innerText = "−";
         } else {
             resultado = valor1 * valor2;
-            operador.innerText = "x";
+            operador.innerText = "×";
         }
 
         num1.innerText = valor1;

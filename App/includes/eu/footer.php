@@ -1,28 +1,24 @@
 <footer class="footer01">
-    <div class="footer01__inner">
-        <section class="footer01__column">
-            <h2 class="footer01__title">Nabigazioa</h2>
-            <?php
-            $idSubmenu = "footer-servicios-eu";
-            require app_path("includes/eu/enlaces.php");
-            ?>
-        </section>
-        <section class="footer01__column">
-            <h2 class="footer01__title">Lorem ipsum</h2>
-            <p class="footer01__text">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et
-                dolore magna aliqua.
-            </p>
-        </section>
-        <section class="footer01__column">
-            <h2 class="footer01__title">Kontaktua</h2>
-            <a class="footer01__link" href="<?= url("/eu/contacto") ?>">Lorem ipsum</a>
-        </section>
+    <div>
+        <div>
+            <a href="<?= url("/eu") ?>" title="Joan Matrix Artxiboaren hasierara">
+                <img src="<?= asset("favicon.svg") ?>" width="36" height="36" alt="" />
+                <strong>Matrix Artxiboa</strong>
+            </a>
+            <p>Saga ezagutzeko gida, Neoren lehen erabakitik simulaziora itzultzen den arte.</p>
+        </div>
+        <nav aria-labelledby="footer01-nav-eu">
+            <h2 id="footer01-nav-eu">Arakatu</h2>
+            <?php require app_path("includes/eu/enlaces.php"); ?>
+        </nav>
+        <div>
+            <h2>Parte hartu</h2>
+            <p>Bidali sagari buruzko galderak, iritziak edo zuzenketak.</p>
+            <a href="<?= url("/eu/kontaktua") ?>" title="Ireki harremanetarako formularioa">Idatzi guri <span aria-hidden="true">↗</span></a>
+        </div>
     </div>
-    <div class="footer01__bottom">
-        <p>
-            Stack formación &copy;
-            <?= date("Y") ?>
-        </p>
+    <div>
+        <p>Matrix sagari buruzko artxibo editorial independentea.</p>
+        <a href="<?= url("/showroom") ?>" title="Ikusi proiektuko baliabideen katalogoa">Baliabideen katalogoa <span aria-hidden="true">↗</span></a>
     </div>
 </footer>

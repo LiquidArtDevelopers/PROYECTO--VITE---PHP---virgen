@@ -1,197 +1,124 @@
 @use "config" as c;
 
-$anchoContenido: 1180px;
-
-// Footer mobile-first. Los estilos de enlaces01 solo adaptan al footer el
-// mismo listado que utiliza el nav; el estilo base sigue en _nav01.scss.
 .footer01 {
-    width: 100%;
-    color: c.$color00;
-    background-color: c.$color01;
+    margin-block-start: auto;
+    border-block-start: 1px solid c.$line;
+    background: radial-gradient(ellipse at 12% 0%, rgba(c.$accent, 0.075), transparent 55%), c.$surface-raised;
 
-    &__inner {
-        width: min(100% - 2rem, $anchoContenido);
+    > div {
+        width: min(c.$content-width, 100% - 2 * c.$gutter);
         margin-inline: auto;
-        padding: 3rem 0 2rem;
+    }
 
+    > div:first-child {
         display: grid;
-        grid-template-columns: 1fr;
-        gap: 2rem;
+        gap: 2.25rem;
+        padding-block: clamp(2.5rem, 6vw, 5rem);
 
-        @media only screen and (min-width: c.$tablet) {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-    }
+        > div:first-child {
+            > a {
+                min-height: 2.75rem;
+                display: inline-flex;
+                align-items: center;
+                gap: 0.6rem;
+                color: c.$ink;
+                font-family: c.$font-display;
+                font-size: clamp(1.5rem, 3vw, 2rem);
+                line-height: 1;
+                text-transform: uppercase;
 
-    &__column {
-        // Neutraliza los estilos generales de section dentro del footer.
-        width: 100%;
-        padding: 0;
+                strong {
+                    font-weight: 800;
+                }
 
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        row-gap: 1rem;
-    }
+                &:hover {
+                    color: c.$accent;
+                }
+            }
 
-    &__title {
-        margin: 0;
-        color: c.$color00;
-        font-family: c.$fuenteTitulos;
-        font-size: 1.25rem;
-        line-height: 1.1;
-    }
-
-    &__list {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        row-gap: 0.45rem;
-        margin: 0;
-        padding: 0;
-    }
-
-    &__link,
-    &__text {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.6rem;
-        margin: 0;
-        color: c.$color00;
-        font-family: c.$fuenteTextos;
-        font-size: 0.95rem;
-        line-height: 1.35;
-        text-decoration: none;
-
-        > span {
-            color: inherit;
-        }
-    }
-
-    &__link {
-        transition: transform 200ms ease;
-
-        &:hover,
-        &:focus-visible {
-            color: c.$color00;
-            transform: translateX(0.15rem);
+            > p {
+                max-width: 34ch;
+                margin-block-start: 0.85rem;
+            }
         }
 
-        &:focus-visible {
-            outline: 2px solid c.$color03;
-            outline-offset: 0.2rem;
-        }
-    }
-
-    &__icon {
-        width: 1rem;
-        height: 1rem;
-        flex: 0 0 auto;
-    }
-
-    .enlaces01 {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        row-gap: 0.45rem;
-        margin: 0;
-        padding: 0;
-
-        &__item {
-            margin: 0;
-        }
-
-        &__link {
-            min-height: initial;
+        > div:last-child > a {
+            min-height: 2.75rem;
             display: inline-flex;
             align-items: center;
-            gap: 0.6rem;
-            padding: 0;
-            border-radius: 0;
-            color: c.$color00;
-            background-color: transparent;
-            font-family: c.$fuenteTextos;
-            font-size: 0.95rem;
-            font-weight: 400;
-            line-height: 1.35;
-            text-decoration: none;
-            transition: transform 200ms ease;
+            gap: 0.55rem;
+            color: c.$accent;
+            font-weight: 700;
 
-            > span {
-                color: inherit;
-            }
-
-            &:hover,
-            &:focus-visible {
-                color: c.$color00;
-                background-color: transparent;
-                transform: translateX(0.15rem);
-            }
-
-            &:focus-visible {
-                outline: 2px solid c.$color03;
-                outline-offset: 0.2rem;
-            }
-
-            &.is-active {
-                color: c.$color00;
-                background-color: transparent;
-            }
-
-            &--child {
-                min-height: initial;
-                font-size: 0.95rem;
+            &:hover {
+                text-decoration: underline;
+                text-underline-offset: 0.23em;
             }
         }
 
-        &__icon {
-            width: 1rem;
-            height: 1rem;
-            flex: 0 0 auto;
+        h2 {
+            margin-block-end: 0.65rem;
+            color: c.$accent;
+            font-family: c.$font-mono;
+            font-size: 0.8rem;
+            letter-spacing: 0.07em;
+            line-height: 1.5;
+            text-transform: uppercase;
         }
 
-        &__submenuHeader {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
+        p {
+            max-width: 35ch;
+            color: c.$muted;
+            font-size: 0.9rem;
+            line-height: 1.65;
         }
 
-        &__submenuToggle {
-            display: none;
-        }
-
-        &__submenu {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            row-gap: 0.45rem;
-            margin: 0.35rem 0 0;
-            padding: 0 0 0 1.25rem;
+        @media (min-width: c.$tablet) {
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.65fr) minmax(0, 0.95fr);
+            column-gap: 3rem;
         }
     }
 
-    &__address {
+    .enlaces01 a {
+        width: fit-content;
+        min-height: 2.75rem;
+        display: flex;
+        align-items: center;
+        color: c.$ink;
+        font-size: 0.9rem;
+
+        &:hover,
+        &[aria-current] {
+            color: c.$accent;
+        }
+    }
+
+    > div:last-child {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        row-gap: 0.6rem;
-        margin: 0;
-        font-style: normal;
-    }
+        gap: 0.4rem 1.5rem;
+        padding-block: 0.95rem;
+        border-block-start: 1px solid c.$line;
+        color: c.$muted;
+        font-family: c.$font-mono;
+        font-size: 0.8rem;
 
-    &__bottom {
-        width: min(100% - 2rem, $anchoContenido);
-        margin-inline: auto;
-        padding: 1.25rem 0 1.5rem;
-        border-top: 1px solid rgba(c.$color00, 0.14);
-        text-align: center;
+        a {
+            min-height: 2.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
 
-        p {
-            margin: 0;
-            color: rgba(c.$color00, 0.82);
-            font-family: c.$fuenteTextos;
-            font-size: 0.9rem;
-            line-height: 1.35;
+            &:hover {
+                color: c.$accent;
+            }
+        }
+
+        @media (min-width: c.$tablet) {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
         }
     }
 }

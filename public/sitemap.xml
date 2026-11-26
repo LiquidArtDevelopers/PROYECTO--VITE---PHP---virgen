@@ -1,16 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Sustituir example.com por el dominio del ejercicio antes de publicar. -->
+<!-- Sustituir example.com por el dominio público al habilitar la indexación. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://example.com/es</loc></url>
-  <url><loc>https://example.com/es/quienessomos</loc></url>
-  <url><loc>https://example.com/es/contacto</loc></url>
-  <url><loc>https://example.com/es/servicios</loc></url>
-  <url><loc>https://example.com/es/servicio1</loc></url>
-  <url><loc>https://example.com/es/servicio2</loc></url>
-  <url><loc>https://example.com/eu</loc></url>
-  <url><loc>https://example.com/eu/quienessomos</loc></url>
-  <url><loc>https://example.com/eu/contacto</loc></url>
-  <url><loc>https://example.com/eu/servicios</loc></url>
-  <url><loc>https://example.com/eu/servicio1</loc></url>
-  <url><loc>https://example.com/eu/servicio2</loc></url>
+    <url><loc>https://example.com/es</loc></url>
+    <url><loc>https://example.com/es/peliculas</loc></url>
+    <url><loc>https://example.com/es/contacto</loc></url>
+    <url><loc>https://example.com/es/peliculas/matrix</loc></url>
+    <url><loc>https://example.com/es/peliculas/matrix-reloaded</loc></url>
+    <url><loc>https://example.com/es/peliculas/matrix-revolutions</loc></url>
+    <url><loc>https://example.com/es/peliculas/matrix-resurrections</loc></url>
+    <url><loc>https://example.com/es/peliculas/animatrix</loc></url>
+    <url><loc>https://example.com/eu</loc></url>
+    <url><loc>https://example.com/eu/filmak</loc></url>
+    <url><loc>https://example.com/eu/kontaktua</loc></url>
+    <url><loc>https://example.com/eu/filmak/matrix</loc></url>
+    <url><loc>https://example.com/eu/filmak/matrix-reloaded</loc></url>
+    <url><loc>https://example.com/eu/filmak/matrix-revolutions</loc></url>
+    <url><loc>https://example.com/eu/filmak/matrix-resurrections</loc></url>
+    <url><loc>https://example.com/eu/filmak/animatrix</loc></url>
 </urlset>

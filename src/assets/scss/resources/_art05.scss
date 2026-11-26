@@ -1,17 +1,12 @@
 @use "config" as c;
 
 .art05 {
-    width: 100%;
-    padding: 0 c.$padMin;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    row-gap: 3rem;
-    @media only screen and (min-width: c.$tablet) {
-        width: 40%;
-        min-width: 600px;
-        row-gap: 4rem;
-        padding: initial;
-    }
+    display: grid;
+    justify-items: start;
+    width: min(calc(100% - 2 * c.$gutter), 52rem);
+    padding: clamp(1.25rem, 4vw, 2.65rem);
+    gap: .85rem;
+    background: c.$surface-raised;
+    border: 1px solid c.$line;
+    border-inline-start: 2px solid c.$accent;
 }

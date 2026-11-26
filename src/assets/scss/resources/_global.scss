@@ -1,3 +1,15 @@
 @use "config" as c;
 @use "nav01";
 @use "footer01";
+
+#smooth-wrapper,
+#smooth-content {
+    width: 100%;
+}
+
+#smooth-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-block-start: var(--nav-height, 0px);
+}

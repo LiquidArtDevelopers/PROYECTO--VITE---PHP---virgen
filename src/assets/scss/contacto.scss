@@ -1,10 +1,63 @@
 @use "./resources/config" as c;
 @use "./resources/global";
-
 @use "./resources/header02";
+@use "./resources/moduloLluvia01";
 @use "./resources/artForm02";
 @use "./resources/moduloLoader01";
 
-@use "./resources/art03";
-@use "./resources/art09";
-@use "./resources/artAcordeon01";
+.contacto {
+    > section {
+        display: grid;
+        align-items: start;
+        gap: clamp(1.4rem, 3vw, 3rem);
+        width: min(100%, c.$content-width + 2 * 3rem);
+        margin-inline: auto;
+        padding: clamp(3rem, 7vw, 6rem) c.$gutter;
+
+        h2 {
+            font-size: clamp(2.25rem, 5.5vw, 4.3rem);
+            line-height: .94;
+        }
+
+        > div > p {
+            max-width: 46ch;
+            margin-top: .85rem;
+            color: c.$muted;
+
+            &:last-child {
+                color: c.$ink;
+                font-size: .86rem;
+            }
+        }
+
+        > .artForm02 {
+            width: 100%;
+
+            small {
+                color: c.$muted;
+            }
+
+            .boton {
+                gap: .5rem;
+            }
+
+            label {
+                cursor: pointer;
+            }
+        }
+
+        @media (min-width: c.$tablet) {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .moduloLoader01 svg {
+            visibility: hidden;
+        }
+
+        form[aria-busy="true"] {
+            opacity: .72;
+        }
+    }
+}

@@ -1,47 +1,33 @@
+<?php $navRoute = ($url ?? null) === "/showroom" ? null : ($url ?? null); ?>
 <nav class="nav01" aria-label="Nabigazio nagusia" data-nav01>
-    <div class="nav01__inner">
-        <a class="nav01__brand" href="<?= url("/eu") ?>" title="Lorem ipsum">
-            <span class="nav01__logo" aria-hidden="true">S</span>
-            <span class="nav01__brandText">Stack formación</span>
+    <a href="#contenido">Joan edukira</a>
+    <div>
+        <a href="<?= url("/eu") ?>" title="Joan Matrix Artxiboaren hasierara">
+            <img src="<?= asset("favicon.svg") ?>" width="36" height="36" alt="" />
+            <strong>Matrix Artxiboa</strong>
         </a>
-
         <button
-            class="nav01__toggle"
             type="button"
             aria-controls="nav01-menu-eu"
             aria-expanded="false"
-            aria-label="Menua ireki"
-            title="Lorem ipsum"
+            aria-label="Ireki menua"
             data-nav01-toggle
-            data-nav01-label-open="Menua ireki"
-            data-nav01-label-close="Menua itxi"
+            data-nav01-label-open="Ireki menua"
+            data-nav01-label-close="Itxi menua"
+            hidden
         >
-            <span class="nav01__toggleLine"></span>
-            <span class="nav01__toggleLine"></span>
-            <span class="nav01__toggleLine"></span>
+            <span aria-hidden="true"></span>
         </button>
-
-        <div class="nav01__panel" id="nav01-menu-eu" data-nav01-menu>
-            <div class="nav01__panelInner">
-                <?php
-                $idSubmenu = "nav-zerbitzuak-eu";
-                require app_path("includes/eu/enlaces.php");
-                ?>
-
-                <div class="nav01__langs" aria-label="Hizkuntzak">
-                    <a class="nav01__lang" href="<?= url(ruta_homologa($url ?? null, "es")) ?>" lang="es" hreflang="es" title="Lorem ipsum">ES</a>
-
-                    <a
-                        class="nav01__lang is-active"
-                        href="<?= url(ruta_homologa($url ?? null, "eu")) ?>"
-                        lang="eu"
-                        hreflang="eu"
-                        aria-current="true"
-                        title="Lorem ipsum"
-                        >EU</a
-                    >
-                </div>
-            </div>
+        <div id="nav01-menu-eu" data-nav01-menu>
+            <?php require app_path("includes/eu/enlaces.php"); ?>
         </div>
+        <ul aria-label="Hizkuntzak">
+            <li>
+                <a href="<?= url(ruta_homologa($navRoute, "es")) ?>" lang="es" hreflang="es" aria-label="ES · Castellano" title="Explorar Archivo Matrix en castellano">ES</a>
+            </li>
+            <li>
+                <span lang="eu" aria-current="true" title="Euskara">EU</span>
+            </li>
+        </ul>
     </div>
 </nav>

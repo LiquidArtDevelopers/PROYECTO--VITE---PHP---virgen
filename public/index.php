@@ -19,6 +19,7 @@ if (PHP_SAPI === "cli-server" && is_file($staticFile)) {
 $config = require app_path("config/config.php");
 $globalRoutes = $config["global_routes"] ?? [];
 $postRoutes = $config["post_routes"] ?? [];
+$redirectRoutes = $config["redirect_routes"] ?? [];
 $routes = $config["routes"] ?? [];
 $langs = $config["langs"] ?? array_keys($routes);
 $langDefault = $config["lang_default"] ?? "es";
@@ -64,6 +65,11 @@ if ($url === "/") {
     exit();
 }
 
+if (isset($redirectRoutes[$url])) {
+    header("Location: " . app_url($redirectRoutes[$url]), true, 301);
+    exit();
+}
+
 $isGlobalRoute = isset($globalRoutes[$url]);
 
 if ($isGlobalRoute) {
@@ -92,6 +98,8 @@ if ($route === null) {
         "view" => "404.php",
         "resources" => null,
     ];
+} elseif ($route["view"] === "404.php") {
+    http_response_code(404);
 }
 
 $view = $isGlobalRoute ? app_path("views/" . $route["view"]) : app_path("views/" . $lang . "/" . $route["view"]);

@@ -1,52 +1,28 @@
 @use "config" as c;
 
 .art10 {
-    width: 100%;
-    padding: c.$padMin;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    row-gap: 2rem;
-    @media only screen and (min-width: c.$tablet) {
-        row-gap: 2rem;
-    }
-    @media only screen and (min-width: c.$desktop) {
-        width: 60%;
-        row-gap: 4rem;
-    }
+    display: grid;
+    gap: 1rem;
+    width: min(calc(100% - 2 * c.$gutter), c.$content-width);
+
     .matrix-items {
-        width: 100%;
-        display: flex;
-        flex-wrap: wrap;
-        flex-direction: row;
-        justify-content: center;
-        align-items: flex-start;
-        gap: 1rem;
-        @media only screen and (min-width: c.$tablet) {
-            gap: 2rem;
-        }
+        display: grid;
+        gap: .65rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+
         .ficha {
-            // background-color: aqua;
-            width: 47%;
-            display: flex;
-            flex-direction: column;
-            row-gap: 1rem;
-            @media only screen and (min-width: c.$tablet) {
-                width: 31%;
-            }
-            .sub-header {
-                color: c.$color03;
-            }
+            display: grid;
+            align-content: start;
+            gap: .55rem;
+            padding: 1rem;
+            border: 1px solid c.$line;
+            background: c.$surface-raised;
+
             img {
-                width: 30px;
-                @media only screen and (min-width: c.$tablet) {
-                    width: 50px;
-                }
-            }
-            p {
-                font-size: clamp(0.7rem, 3vw, 1rem);
-                color: c.$color01;
+                width: 1.4rem;
+                height: 1.4rem;
+                object-fit: contain;
+                filter: c.$color03svg;
             }
         }
     }

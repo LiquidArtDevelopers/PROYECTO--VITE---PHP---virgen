@@ -1,21 +1,23 @@
 @use "config" as c;
 
 .moduloNikoH2 {
-    animation: espiralMortal 30s ease-in-out infinite;
-    background: linear-gradient(-90deg, c.$color01, c.$color02, c.$color03, c.$color01);
-    background-clip: text;
-    background-size: 300%;
-    -webkit-text-fill-color: transparent;
+    color: c.$accent;
+
+    @media (prefers-reduced-motion: no-preference) {
+        background: linear-gradient(90deg, c.$accent 15%, #f0ffbc 35%, #9cf3ab 50%, c.$accent 75%);
+        background-clip: text;
+        background-size: 220%;
+        -webkit-text-fill-color: transparent;
+        animation: moduloNikoH2-color 16s ease-in-out 1 alternate;
+    }
 }
 
-@keyframes espiralMortal {
-    0% {
-        background-position: 0% 50%;
+@keyframes moduloNikoH2-color {
+    from {
+        background-position: 0 center;
     }
-    50% {
-        background-position: 100% 50%;
-    }
-    100% {
-        background-position: 0% 50%;
+
+    to {
+        background-position: 100% center;
     }
 }

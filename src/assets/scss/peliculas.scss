@@ -1,0 +1,105 @@
+@use "./resources/config" as c;
+@use "./resources/global";
+@use "./resources/header02";
+@use "./resources/moduloLluvia01";
+@use "./resources/art17";
+
+.peliculas {
+    > section {
+        display: grid;
+        align-items: start;
+        gap: clamp(1.4rem, 3vw, 2.5rem);
+        width: min(100%, c.$content-width + 2 * 3rem);
+        margin-inline: auto;
+        padding: clamp(3rem, 7vw, 6rem) c.$gutter;
+
+        h2 {
+            font-size: clamp(2.25rem, 5.5vw, 4.3rem);
+            line-height: .94;
+            text-wrap: balance;
+        }
+
+        p {
+            max-width: 65ch;
+            color: c.$muted;
+        }
+
+        > div:first-child > p,
+        article > p {
+            margin-top: .85rem;
+        }
+    }
+
+    > #largometrajes {
+        > div:nth-child(2) {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+            gap: 1rem;
+        }
+    }
+
+    > #orden {
+        border-block: 1px solid c.$line;
+
+        > ol {
+            border-top: 1px solid c.$line;
+            counter-reset: pelicula;
+            list-style: none;
+
+            li {
+                counter-increment: pelicula;
+            }
+
+            a {
+                display: grid;
+                grid-template-columns: auto 1fr auto auto;
+                align-items: center;
+                gap: clamp(.6rem, 2vw, 1.2rem);
+                min-height: 3.4rem;
+                padding: .55rem 0;
+                border-bottom: 1px solid c.$line;
+                font-size: .92rem;
+
+                &::before {
+                    content: counter(pelicula, decimal-leading-zero);
+                    color: c.$accent;
+                    font: .7rem c.$font-mono;
+                }
+
+                &:hover {
+                    color: c.$accent;
+                }
+
+                time {
+                    color: c.$muted;
+                    font: .75rem c.$font-mono;
+                }
+            }
+        }
+
+        > article {
+            padding: 1.3rem;
+            border-left: 2px solid c.$accent;
+            background: c.$surface-raised;
+        }
+
+        @media (min-width: c.$tablet) {
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+
+            > div {
+                grid-column: 1 / -1;
+            }
+        }
+    }
+
+    > section:last-child {
+        > .art17 {
+            max-width: 27rem;
+        }
+
+        @media (min-width: c.$tablet) {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            align-items: center;
+        }
+    }
+}
