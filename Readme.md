@@ -341,7 +341,9 @@ Referencia: [Nginx, directiva try_files](https://nginx.org/en/docs/http/ngx_http
 
 ### Preparar contenido real para publicar
 
-El entorno de formación incluye `robots.txt` con `Disallow: /` y un sitemap con `example.com`. Para una publicación indexable, usar el dominio público en el sitemap, comprobar canonical y hreflang en el servidor, configurar robots y decidir si el catálogo técnico será público. La procedencia de los fotogramas se documenta en `public/assets/img/views/FUENTES.txt`.
+El sitemap de Archivo Matrix utiliza la URL pública de producción y reúne las páginas en castellano y euskera con sus alternativas recíprocas. Al modificar una página, actualizar su `lastmod` con la fecha del último cambio significativo. Al cambiar la `RUTA` pública, sincronizar las URLs del sitemap y comprobar que coincidan con canonical y hreflang en el servidor.
+
+`public/robots.txt` permite el rastreo y declara la URL del sitemap. En un despliegue bajo una subcarpeta, las reglas de rastreo se configuran en el `robots.txt` de la raíz del dominio. La procedencia de los fotogramas se documenta en `public/assets/img/views/FUENTES.txt`.
 
 ## Problemas habituales y límites
 

@@ -8,6 +8,7 @@ $shareImageUrl = app_url($shareImage ?? "assets/img/views/matrix-3.webp");
 <meta name="theme-color" content="#0a100b" />
 <title><?= e($pageTitle) ?></title>
 <meta name="description" content="<?= e($pageDescription) ?>" />
+<meta name="robots" content="index, follow" />
 <link rel="icon" type="image/svg+xml" href="<?= asset("favicon.svg") ?>" />
 <link rel="canonical" href="<?= e($canonicalUrl) ?>" />
 <?php foreach ($alternates as $alternateLang => $alternate): ?>

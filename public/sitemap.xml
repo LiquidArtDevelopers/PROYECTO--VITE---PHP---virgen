@@ -1,20 +1,131 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Sustituir example.com por el dominio público al habilitar la indexación. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <url><loc>https://example.com/es</loc></url>
-    <url><loc>https://example.com/es/peliculas</loc></url>
-    <url><loc>https://example.com/es/contacto</loc></url>
-    <url><loc>https://example.com/es/peliculas/matrix</loc></url>
-    <url><loc>https://example.com/es/peliculas/matrix-reloaded</loc></url>
-    <url><loc>https://example.com/es/peliculas/matrix-revolutions</loc></url>
-    <url><loc>https://example.com/es/peliculas/matrix-resurrections</loc></url>
-    <url><loc>https://example.com/es/peliculas/animatrix</loc></url>
-    <url><loc>https://example.com/eu</loc></url>
-    <url><loc>https://example.com/eu/filmak</loc></url>
-    <url><loc>https://example.com/eu/kontaktua</loc></url>
-    <url><loc>https://example.com/eu/filmak/matrix</loc></url>
-    <url><loc>https://example.com/eu/filmak/matrix-reloaded</loc></url>
-    <url><loc>https://example.com/eu/filmak/matrix-revolutions</loc></url>
-    <url><loc>https://example.com/eu/filmak/matrix-resurrections</loc></url>
-    <url><loc>https://example.com/eu/filmak/animatrix</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <url>
+        <loc>https://alm-area.com/wl/profe/pfinal/www/es</loc>
+        <lastmod>2026-11-26</lastmod>
+        <priority>1.0</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://alm-area.com/wl/profe/pfinal/www/es" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://alm-area.com/wl/profe/pfinal/www/eu" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://alm-area.com/wl/profe/pfinal/www/es" />
+    </url>
+    <url>
+        <loc>https://alm-area.com/wl/profe/pfinal/www/eu</loc>
+        <lastmod>2026-11-26</lastmod>
+        <priority>1.0</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://alm-area.com/wl/profe/pfinal/www/es" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://alm-area.com/wl/profe/pfinal/www/eu" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://alm-area.com/wl/profe/pfinal/www/es" />
+    </url>
+    <url>
+        <loc>https://alm-area.com/wl/profe/pfinal/www/es/peliculas</loc>
+        <lastmod>2026-11-26</lastmod>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://alm-area.com/wl/profe/pfinal/www/eu/filmak" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas" />
+    </url>
+    <url>
+        <loc>https://alm-area.com/wl/profe/pfinal/www/eu/filmak</loc>
+        <lastmod>2026-11-26</lastmod>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://alm-area.com/wl/profe/pfinal/www/eu/filmak" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas" />
+    </url>
+    <url>
+        <loc>https://alm-area.com/wl/profe/pfinal/www/es/contacto</loc>
+        <lastmod>2026-11-26</lastmod>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://alm-area.com/wl/profe/pfinal/www/es/contacto" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://alm-area.com/wl/profe/pfinal/www/eu/kontaktua" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://alm-area.com/wl/profe/pfinal/www/es/contacto" />
+    </url>
+    <url>
+        <loc>https://alm-area.com/wl/profe/pfinal/www/eu/kontaktua</loc>
+        <lastmod>2026-11-26</lastmod>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://alm-area.com/wl/profe/pfinal/www/es/contacto" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://alm-area.com/wl/profe/pfinal/www/eu/kontaktua" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://alm-area.com/wl/profe/pfinal/www/es/contacto" />
+    </url>
+    <url>
+        <loc>https://alm-area.com/wl/profe/pfinal/www/es/peliculas/matrix</loc>
+        <lastmod>2026-11-26</lastmod>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas/matrix" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://alm-area.com/wl/profe/pfinal/www/eu/filmak/matrix" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas/matrix" />
+    </url>
+    <url>
+        <loc>https://alm-area.com/wl/profe/pfinal/www/eu/filmak/matrix</loc>
+        <lastmod>2026-11-26</lastmod>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas/matrix" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://alm-area.com/wl/profe/pfinal/www/eu/filmak/matrix" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas/matrix" />
+    </url>
+    <url>
+        <loc>https://alm-area.com/wl/profe/pfinal/www/es/peliculas/matrix-reloaded</loc>
+        <lastmod>2026-11-26</lastmod>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas/matrix-reloaded" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://alm-area.com/wl/profe/pfinal/www/eu/filmak/matrix-reloaded" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas/matrix-reloaded" />
+    </url>
+    <url>
+        <loc>https://alm-area.com/wl/profe/pfinal/www/eu/filmak/matrix-reloaded</loc>
+        <lastmod>2026-11-26</lastmod>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas/matrix-reloaded" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://alm-area.com/wl/profe/pfinal/www/eu/filmak/matrix-reloaded" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas/matrix-reloaded" />
+    </url>
+    <url>
+        <loc>https://alm-area.com/wl/profe/pfinal/www/es/peliculas/matrix-revolutions</loc>
+        <lastmod>2026-11-26</lastmod>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas/matrix-revolutions" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://alm-area.com/wl/profe/pfinal/www/eu/filmak/matrix-revolutions" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas/matrix-revolutions" />
+    </url>
+    <url>
+        <loc>https://alm-area.com/wl/profe/pfinal/www/eu/filmak/matrix-revolutions</loc>
+        <lastmod>2026-11-26</lastmod>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas/matrix-revolutions" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://alm-area.com/wl/profe/pfinal/www/eu/filmak/matrix-revolutions" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas/matrix-revolutions" />
+    </url>
+    <url>
+        <loc>https://alm-area.com/wl/profe/pfinal/www/es/peliculas/matrix-resurrections</loc>
+        <lastmod>2026-11-26</lastmod>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas/matrix-resurrections" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://alm-area.com/wl/profe/pfinal/www/eu/filmak/matrix-resurrections" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas/matrix-resurrections" />
+    </url>
+    <url>
+        <loc>https://alm-area.com/wl/profe/pfinal/www/eu/filmak/matrix-resurrections</loc>
+        <lastmod>2026-11-26</lastmod>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas/matrix-resurrections" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://alm-area.com/wl/profe/pfinal/www/eu/filmak/matrix-resurrections" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas/matrix-resurrections" />
+    </url>
+    <url>
+        <loc>https://alm-area.com/wl/profe/pfinal/www/es/peliculas/animatrix</loc>
+        <lastmod>2026-11-26</lastmod>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas/animatrix" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://alm-area.com/wl/profe/pfinal/www/eu/filmak/animatrix" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas/animatrix" />
+    </url>
+    <url>
+        <loc>https://alm-area.com/wl/profe/pfinal/www/eu/filmak/animatrix</loc>
+        <lastmod>2026-11-26</lastmod>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas/animatrix" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://alm-area.com/wl/profe/pfinal/www/eu/filmak/animatrix" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://alm-area.com/wl/profe/pfinal/www/es/peliculas/animatrix" />
+    </url>
 </urlset>
