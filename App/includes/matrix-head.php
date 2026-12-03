@@ -1,3 +1,11 @@
+
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P4TQBZFQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
 <?php
 $alternates = rutas_homologas($canonical);
 $canonicalUrl = app_url($canonical);
